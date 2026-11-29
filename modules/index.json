@@ -265,5 +265,14 @@
     "version": "1.00",
     "needs": [],
     "order": 2
+  },
+  {
+    "id": "stat-spread",
+    "title": "통계 ① 흩어진 정도 — 편차 · 분산 · 표준편차",
+    "kind": "relate",
+    "centralQuestion": "평균이 같은 두 자료에서 변량이 평균에서 얼마나 흩어져 있는지를 어떻게 수 하나로 나타낼 수 있을까요?",
+    "version": "1.00",
+    "needs": [],
+    "order": 4
   }
 ]

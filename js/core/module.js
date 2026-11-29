@@ -337,6 +337,7 @@ function checkBlock(block, where, errors, mod, focus) {
     case 'figure':
       if (!mod.figures || !isObj(mod.figures[block.figure])) errors.push(`${where}: 참조한 그림 '${block.figure}' 이 figures 에 없다`);
       if (!isStr(block.alt)) errors.push(`${where}: alt(텍스트 대체) 필요`);
+      if (block.stick !== undefined && typeof block.stick !== 'boolean') errors.push(`${where}: stick 은 true|false`);
       break;
     case 'predict':
       if (!isStr(block.prompt)) errors.push(`${where}: prompt 필요`);

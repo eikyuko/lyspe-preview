@@ -26,8 +26,9 @@ export function sentenceAt(parts, offset) {
   return Math.max(0, parts.length - 1);
 }
 
-// 대상의 종류: 글(text) | 표 칸(cell) | 점 그래프의 점(point) | 점 · 직선 그래프의 축(axis) | 직선 그래프의 교점(mark). 정확히 하나만 적혀 있지 않으면 null.
-const TARGET_KINDS = ['text', 'cell', 'point', 'axis', 'mark'];
+// 대상의 종류: 글(text) | 표 칸(cell) | 점 그래프의 점(point) | 점 · 직선 그래프의 축(axis) | 직선 그래프의 교점(mark) | 직접 그린 그림(image)의 부분(part). 정확히 하나만 적혀 있지 않으면 null.
+const TARGET_KINDS = ['text', 'cell', 'point', 'axis', 'mark', 'part'];
+export const PART_NAME = /^[a-z0-9-]+$/; // data-part 값은 선택자에 그대로 들어가므로 꼴을 좁게 둔다(SPEC_POINT_PART.md)
 export const targetKind = (to) => {
   const keys = isObj(to) ? TARGET_KINDS.filter((k) => to[k] !== undefined) : [];
   return keys.length === 1 ? keys[0] : null;
@@ -36,7 +37,11 @@ export const targetKind = (to) => {
 // 그림 부품(점 · 축 · 교점) 대상의 오류 한 줄(없으면 null). def 는 대상 그림 블록의 figures 정의(없거나 그림 블록이 아니면 undefined).
 function figurePartError(kind, to, def) {
   const id = to.block;
-  if (def?.kind !== 'points' && def?.kind !== 'lines') return `${kind} 은(는) 점 그래프(kind: "points")나 직선 그래프(kind: "lines") 그림 블록에만 쓴다 — '${id}' 은(는) 그런 그림이 아니다(image 그림의 부품은 가리키지 않는다)`;
+  if (kind === 'part') {
+    if (def?.kind !== 'image') return `part 는 직접 그린 그림(kind: "image") 블록에만 쓴다 — '${id}' 은(는) 그런 그림이 아니다`;
+    return typeof to.part === 'string' && PART_NAME.test(to.part) ? null : 'part 는 영문 소문자 · 숫자 · 하이픈으로 된 이름(그 SVG 요소의 data-part 값)';
+  }
+  if (def?.kind !== 'points' && def?.kind !== 'lines') return `${kind} 은(는) 점 그래프(kind: "points")나 직선 그래프(kind: "lines") 그림 블록에만 쓴다 — '${id}' 은(는) 그런 그림이 아니다(image 그림의 부분은 part 로 가리킨다)`;
   if (kind === 'axis') {
     if (to.axis !== 'x' && to.axis !== 'y') return `axis 는 "x" 또는 "y"`;
     return to.axis === 'y' && def.numberLine === true ? `axis "y" 는 수직선(numberLine) 그림에 없다` : null;
@@ -55,9 +60,35 @@ function figurePartError(kind, to, def) {
   return i >= (s.points?.length ?? 0) ? `point: 계열 '${sid}' 의 번호 ${i} 이(가) 범위 밖이다(점 ${s.points?.length ?? 0}개)` : null;
 }
 
+// 연결(link) 블록 단계의 points(SPEC_POINT_PART.md 이어서): { field: 'gives'|'why', word, nth?, to } — 단계 글(결과 · 이유)의 낱말에서 같은 장면 그림의 부분으로.
+// 연결 단계 글은 글 단위가 아니라 카드 안의 글이라 대상은 그림 부분(point · axis · mark · part)만 둔다.
+export const LINK_FIELDS = ['gives', 'why'];
+function checkLinkPoints(block, scene, mod, bw, errors) {
+  (block.steps ?? []).forEach((step, si) => {
+    if (step?.points === undefined) return;
+    const sw = `${bw}.steps[${si}].points`;
+    if (!Array.isArray(step.points)) { errors.push(`${sw}: 배열이어야 한다`); return; }
+    step.points.forEach((pt, i) => {
+      const w = `${sw}[${i}]`;
+      if (!isObj(pt)) { errors.push(`${w}: { field, word, to } 객체여야 한다`); return; }
+      if (!LINK_FIELDS.includes(pt.field)) errors.push(`${w}: field 는 "gives" 또는 "why"`);
+      else if (!isStr(pt.word) || findWord(step[pt.field], pt.word, pt.nth ?? 1) === null) errors.push(`${w}: word '${pt.word}' 이(가) 단계의 ${pt.field} 글 안에 ${pt.nth ?? 1}번째로 없다(글에 있는 그대로 적는다)`);
+      if (pt.nth !== undefined && (!Number.isInteger(pt.nth) || pt.nth < 1)) errors.push(`${w}: nth 는 1 이상의 정수`);
+      const kind = targetKind(pt.to);
+      if (kind === null || kind === 'text' || kind === 'cell') { errors.push(`${w}.to: { block, point } · { block, axis } · { block, mark } · { block, part } 중 하나여야 한다(연결 단계는 그림 부분만 가리킨다)`); return; }
+      const target = scene.blocks.find((b) => b?.id === pt.to.block);
+      if (!target) { errors.push(`${w}.to: block '${pt.to.block}' 이(가) 같은 장면에 없다`); return; }
+      const def = target.type === 'figure' ? mod.figures?.[target.figure] : null;
+      const msg = figurePartError(kind, pt.to, def);
+      if (msg) errors.push(`${w}.to: ${msg}`);
+    });
+  });
+}
+
 // 장면 하나의 글 블록들의 points 를 검사한다(검사 위치는 module.js 의 장면 반복). 틀린 곳마다 한국어 한 줄을 errors 에 넣는다.
 export function checkPoints(scene, mod, sceneWhere, errors) {
   scene.blocks.forEach((block, bi) => {
+    if (block?.type === 'link') { checkLinkPoints(block, scene, mod, `${sceneWhere}.blocks[${bi}]`, errors); return; }
     if (block?.points === undefined) return;
     const bw = `${sceneWhere}.blocks[${bi}]`;
     if (block.type !== 'text') { errors.push(`${bw}: points 는 글 블록에만 둔다`); return; }
@@ -71,7 +102,7 @@ export function checkPoints(scene, mod, sceneWhere, errors) {
       if (pt.nth !== undefined && (!Number.isInteger(pt.nth) || pt.nth < 1)) errors.push(`${w}: nth 는 1 이상의 정수`);
       const to = pt.to;
       const kind = targetKind(to);
-      if (kind === null) { errors.push(`${w}.to: { block, unit, text } (글) · { block, cell: [행, 열] } (표 칸) · { block, point: [계열, 번호] } (점) · { block, axis: "x"|"y" } (축) · { block, mark: 번호 } (교점) 중 하나여야 한다`); return; }
+      if (kind === null) { errors.push(`${w}.to: { block, unit, text } (글) · { block, cell: [행, 열] } (표 칸) · { block, point: [계열, 번호] } (점) · { block, axis: "x"|"y" } (축) · { block, mark: 번호 } (교점) · { block, part: "이름" } (image 그림의 부분) 중 하나여야 한다`); return; }
       const target = scene.blocks.find((b) => b?.id === to.block);
       if (!target) { errors.push(`${w}.to: block '${to.block}' 이(가) 같은 장면에 없다`); return; }
       if (kind === 'text') {

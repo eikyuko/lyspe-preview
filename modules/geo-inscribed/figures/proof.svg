@@ -6,18 +6,20 @@
   <line data-draw="2" x1="300" y1="65" x2="300" y2="365" stroke-width="3"/>
   <line data-draw="2" x1="300" y1="215" x2="203.58" y2="329.91" stroke-width="3"/>
   <line data-draw="2" x1="300" y1="215" x2="429.9" y2="290" stroke-width="3"/>
-  <path data-draw="3" data-angle="A-P-Q" d="M 300 65 L 258.96 177.76 A 120 120 0 0 0 300 185 Z" fill="#f1cf8a" stroke="#2a2926" stroke-width="2"/>
+  <path data-draw="3" data-part="ang-a" data-angle="A-P-Q" d="M 300 65 L 258.96 177.76 A 120 120 0 0 0 300 185 Z" fill="#f1cf8a" stroke="#2a2926" stroke-width="2"/>
   <text data-draw="4" x="282.64" y="173.98" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="#2a2926" stroke="none">a</text>
-  <path data-draw="3" data-angle="Q-P-B" d="M 300 65 L 300 185 A 120 120 0 0 0 360 168.92 Z" fill="#a6c2a3" stroke="#2a2926" stroke-width="2"/>
+  <path data-draw="3" data-part="ang-b" data-angle="Q-P-B" d="M 300 65 L 300 185 A 120 120 0 0 0 360 168.92 Z" fill="#a6c2a3" stroke="#2a2926" stroke-width="2"/>
   <text data-draw="4" x="325.88" y="172.09" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="#2a2926" stroke="none">b</text>
-  <path data-draw="3" data-angle="A-O-Q" d="M 300 215 L 260.15 262.49 A 62 62 0 0 0 300 277 Z" fill="#f1cf8a" stroke="#2a2926" stroke-width="2"/>
+  <path data-draw="3" data-part="ang-2a" data-angle="A-O-Q" d="M 300 215 L 260.15 262.49 A 62 62 0 0 0 300 277 Z" fill="#f1cf8a" stroke="#2a2926" stroke-width="2"/>
   <text data-draw="4" x="268.53" y="311.95" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="#2a2926" stroke="none">2a</text>
-  <path data-draw="3" data-angle="Q-O-B" d="M 300 215 L 300 277 A 62 62 0 0 0 353.69 246 Z" fill="#a6c2a3" stroke="#2a2926" stroke-width="2"/>
+  <path data-draw="3" data-part="ang-2b" data-angle="Q-O-B" d="M 300 215 L 300 277 A 62 62 0 0 0 353.69 246 Z" fill="#a6c2a3" stroke="#2a2926" stroke-width="2"/>
   <text data-draw="4" x="346" y="305.17" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="#2a2926" stroke="none">2b</text>
+  <rect data-part="ang-apb" x="254.96" y="61" width="109.04" height="128" fill="none" stroke="none"/>
+  <rect data-part="ang-aob" x="256.15" y="211" width="101.55" height="70" fill="none" stroke="none"/>
   <circle data-draw="3" data-pt="A" cx="203.58" cy="329.91" r="5" fill="#2a2926" stroke="none"/>
   <circle data-draw="3" data-pt="B" cx="429.9" cy="290" r="5" fill="#2a2926" stroke="none"/>
   <circle data-draw="3" data-pt="P" cx="300" cy="65" r="5" fill="#2a2926" stroke="none"/>
-  <circle data-draw="3" data-pt="Q" cx="300" cy="365" r="5" fill="#2a2926" stroke="none"/>
+  <circle data-draw="3" data-pt="Q" data-part="q" cx="300" cy="365" r="5" fill="#2a2926" stroke="none"/>
   <circle data-draw="3" data-pt="O" cx="300" cy="215" r="5" fill="#2a2926" stroke="none"/>
   <text data-draw="4" x="185.58" y="361.86" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="#2a2926" stroke="none">A</text>
   <text data-draw="4" x="454.15" y="314.5" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="#2a2926" stroke="none">B</text>

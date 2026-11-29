@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 198" fill="none" stroke="#2a2926" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <defs><marker id="ah-sd" viewBox="0 0 18 18" refX="18" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L18 9 L0 18 Z" fill="#2a2926" stroke="none"/></marker></defs>
+  <rect x="2" y="2" width="396" height="194" rx="16" fill="#f6f4ec" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="28" y1="150" x2="372" y2="150" stroke="#8a867c" stroke-width="3"/>
+  <line data-draw="1" x1="40" y1="144" x2="40" y2="156" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="80" y1="144" x2="80" y2="156" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="120" y1="144" x2="120" y2="156" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="160" y1="144" x2="160" y2="156" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="200" y1="144" x2="200" y2="156" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="240" y1="144" x2="240" y2="156" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="280" y1="144" x2="280" y2="156" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="320" y1="144" x2="320" y2="156" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="360" y1="144" x2="360" y2="156" stroke="#8a867c" stroke-width="2"/>
+  <text data-draw="1" x="80" y="186" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="400" fill="#2a2926" stroke="none">7</text>
+  <text data-draw="1" x="160" y="186" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="400" fill="#2a2926" stroke="none">9</text>
+  <text data-draw="1" x="200" y="186" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="400" fill="#2a2926" stroke="none">10</text>
+  <text data-draw="1" x="240" y="186" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="400" fill="#2a2926" stroke="none">11</text>
+  <text data-draw="1" x="320" y="186" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="400" fill="#2a2926" stroke="none">13</text>
+  <g data-part="mean"><line data-draw="3" x1="200" y1="44" x2="200" y2="166" stroke="#b3412f" stroke-width="5"/><text data-draw="3" x="200" y="34" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="#b3412f" stroke="none">평균</text></g>
+  <g data-part="sd-left"><line data-draw="3" x1="200" y1="80" x2="120" y2="80" stroke="#2a2926" stroke-width="4" marker-end="url(#ah-sd)"/></g>
+  <g data-part="sd"><line data-draw="3" x1="200" y1="80" x2="280" y2="80" stroke="#2a2926" stroke-width="4" marker-end="url(#ah-sd)"/><text data-draw="4" x="294" y="88" text-anchor="start" font-family="sans-serif" font-size="24" font-weight="700" fill="#2a2926" stroke="none">표준편차</text></g>
+  <circle data-draw="2" cx="80" cy="150" r="9" fill="#2f5d8c" stroke="#2a2926" stroke-width="2"/>
+  <circle data-draw="2" cx="160" cy="150" r="9" fill="#2f5d8c" stroke="#2a2926" stroke-width="2"/>
+  <circle data-draw="2" cx="200" cy="150" r="9" fill="#2f5d8c" stroke="#2a2926" stroke-width="2"/>
+  <circle data-draw="2" cx="240" cy="150" r="9" fill="#2f5d8c" stroke="#2a2926" stroke-width="2"/>
+  <circle data-draw="2" cx="320" cy="150" r="9" fill="#2f5d8c" stroke="#2a2926" stroke-width="2"/>
+</svg>

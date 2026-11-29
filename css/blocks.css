@@ -129,5 +129,11 @@
 .skip-reveal-list { margin: 0 0 8px; padding-left: 1.4em; display: grid; gap: 6px; }
 .skip-reveal-label { font-weight: 600; }
 /* 그림 파일(image 꼴, K04 A127): 모듈 폴더의 SVG 를 <img> 로. 폭에 맞추되 너무 커지지 않게 */
+/* 붙는 그림(stick: true): 머리 띠 바로 아래에 붙어 뒤 블록을 읽는 동안 화면에 남는다. 장면(.scene-body)이 끝나면 함께 떨어진다. 글이 비치지 않게 바탕을 칠하고(글 블록 z 3 보다 위),
+   붙은 높이(그림 + 여백 35px)는 창 높이의 40% 안으로 그림만 줄여 그린다 — 그림 글자는 줄어도 16px 이상이어야 하므로 그림 쪽 시험이 잰다. 움직임이 없어 움직임 줄이기에서도 같다. */
+.block-figure.is-stick { position: sticky; top: var(--topbar-h); z-index: 5; background: var(--bg); padding: 4px 0; }
+.block-figure.is-stick .fig-image { width: auto; max-width: 100%; max-height: calc(40vh - 35px); max-height: calc(40dvh - 35px); }
+/* 붙는 그림이 있는 장면에서는 다른 블록으로 스크롤할 때(포커스 · 맞추기) 붙은 그림 아래에 놓이게 한다 */
+.scene:has(.block-figure.is-stick) .block:not(.block-figure) { scroll-margin-top: calc(var(--topbar-h) + 40vh + 12px); scroll-margin-top: calc(var(--topbar-h) + 40dvh + 12px); }
 .fig-image { display: block; width: 100%; max-width: 32rem; height: auto; margin: 0 auto; }
 .figure-image .fig-caption { margin: var(--gap-in) 0 0; font-weight: 500; color: var(--ink-2); }

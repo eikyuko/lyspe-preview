@@ -33,7 +33,9 @@ function wordRects(p, start, end) {
 }
 
 // 그림 부품 대상(점 · 축 · 교점)을 figure.js 가 단 표시로 찾는 선택자(계열 id 는 영문 · 숫자 · - · _ 만 쓰므로 따옴표 안에 그대로 둔다)
-const PART_SELECTOR = (to) => (to.point ? `[data-pt="${to.point[0]}:${to.point[1]}"]` : to.axis ? `[data-axis="${to.axis}"]` : `[data-mark="${to.mark}"]`);
+const PART_SELECTOR = (to) => (to.part ? `[data-part="${to.part}"]` : to.point ? `[data-pt="${to.point[0]}:${to.point[1]}"]` : to.axis ? `[data-axis="${to.axis}"]` : `[data-mark="${to.mark}"]`);
+const targetShape = (to) => (to.part !== undefined ? 'box' : to.axis !== undefined ? 'axis' : 'ring');
+const BOX_PAD = 3; // 직접 그린 그림 부분의 고리가 선 굵기에 묻히지 않게 상자보다 조금 크게
 
 const widest = (rects) => rects.reduce((a, b) => (b.width > a.width ? b : a));
 
@@ -43,13 +45,23 @@ export function createPointer({ flow, mod, steps, stepEls, handles, reading, red
   const entries = []; // 모듈에 적힌 표시들(글 단위 번호는 걸음 번호로 바꿔 둔다)
   for (const scene of mod.scenes) {
     for (const block of scene.blocks) {
+      if (block.type === 'link') { // 연결 단계 글(결과 · 이유)의 낱말 → 그림 부분. 단계는 한꺼번에 나오므로 걸음은 연결 블록의 걸음 하나다
+        const step = steps.findIndex((st) => st.kind === 'block' && st.blockId === block.id);
+        for (const [si, st] of block.steps.entries()) {
+          for (const [i, pt] of (st.points ?? []).entries()) {
+            const at = findWord(st[pt.field], pt.word, pt.nth ?? 1);
+            const target = { part: PART_SELECTOR(pt.to), kind: targetShape(pt.to), blockId: pt.to.block };
+            entries.push({ key: `${block.id}#${st.id}:${i}`, step, at, sentence: null, target, link: { blockId: block.id, stepId: st.id, field: pt.field, text: st[pt.field] } });
+          }
+        }
+      }
       for (const [i, pt] of (block.type === 'text' ? block.points ?? [] : []).entries()) {
         const at = findWord(block.units[pt.unit], pt.word, pt.nth ?? 1);
         const parts = sentencePartsOf(block, block.units[pt.unit]);
         const to = pt.to;
         const target = to.cell !== undefined
           ? { cell: to.cell, blockId: to.block }
-          : to.text === undefined ? { part: PART_SELECTOR(to), kind: to.axis !== undefined ? 'axis' : 'ring', blockId: to.block } // 그림 속 점 · 축 · 교점 — figure.js 가 단 data-pt · data-axis · data-mark
+          : to.text === undefined ? { part: PART_SELECTOR(to), kind: targetShape(to), blockId: to.block } // 그림 속 점 · 축 · 교점 — figure.js 가 단 data-pt · data-axis · data-mark
           : { step: stepOf(to.block, to.unit), at: findWord(scene.blocks.find((b) => b.id === to.block).units[to.unit], to.text, to.nth ?? 1) };
         entries.push({ key: `${block.id}:${i}`, step: stepOf(block.id, pt.unit), at, sentence: sentenceAt(parts, at.start), target });
       }
@@ -77,6 +89,7 @@ export function createPointer({ flow, mod, steps, stepEls, handles, reading, red
       const r = handles.get(t.blockId)?.el.querySelector(t.part)?.getBoundingClientRect();
       if (!r || !(r.width > 0)) return null;
       const x = (r.left + r.right) / 2;
+      if (t.kind === 'box') return { cell: r, pad: BOX_PAD, x, top: r.top - BOX_PAD, bottom: r.bottom + BOX_PAD };
       if (t.kind === 'axis') return { rects: [r], x, top: r.top, bottom: r.bottom + 1 };
       const cy = (r.top + r.bottom) / 2;
       const radius = Math.max(r.width, r.height) / 2 + 4;
@@ -89,6 +102,17 @@ export function createPointer({ flow, mod, steps, stepEls, handles, reading, red
     return { rects, x: (r.left + r.right) / 2, top: r.top, bottom: r.bottom + 1 };
   }
 
+  // 낱말의 줄 조각들. 연결 단계 글은 카드 안 글('결과 ' · '이유 ' 이름표가 앞에 붙는다)이라 단계 글이 시작하는 자리를 더해 잰다
+  function wordRectsOf(e) {
+    if (e.link) {
+      const el = handles.get(e.link.blockId)?.el.querySelector(`[data-step-id="${e.link.stepId}"] .step-${e.link.field}`);
+      const base = el && !el.closest('[hidden]') ? el.textContent.indexOf(e.link.text) : -1;
+      return base < 0 ? [] : wordRects(el, base + e.at.start, base + e.at.end);
+    }
+    const p = stepEls.get(e.step);
+    return p && !p.hidden ? wordRects(p, e.at.start, e.at.end) : [];
+  }
+
   function sync() {
     if (!entries.length) return;
     const now = performance.now();
@@ -96,10 +120,13 @@ export function createPointer({ flow, mod, steps, stepEls, handles, reading, red
     const rd = reading();
     const kids = [];
     let arrow = null;
+    const cands = [];
     const shown = [];
+    const viewTop = Math.max(0, document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0);
+    // 붙어 있는 그림(stick)이 머리 띠 아래를 덮고 있으면 그 아래부터가 글이 보이는 자리다
+    const stuckBottom = [...flow.querySelectorAll('.block-figure.is-stick')].map((el) => el.getBoundingClientRect()).filter((r) => r.top <= viewTop + 1 && r.bottom > viewTop).reduce((m, r) => Math.max(m, r.bottom), viewTop);
     for (const e of entries) {
-      const p = stepEls.get(e.step);
-      const rects = p && !p.hidden ? wordRects(p, e.at.start, e.at.end) : [];
+      const rects = wordRectsOf(e);
       if (!rects.length) { // 낱말이 화면 글에서 사라졌다(처음부터 · 되돌림) — 다시 나오면 처음처럼 그린다(화면 밖 스크롤은 글이 남아 있어 여기 오지 않는다)
         born.delete(`u:${e.key}`); born.delete(`a:${e.key}`); dismissed.delete(`${e.step}:${e.sentence}`);
         continue;
@@ -108,12 +135,21 @@ export function createPointer({ flow, mod, steps, stepEls, handles, reading, red
       if (e.step !== rd.step || dismissed.has(`${e.step}:${e.sentence}`) || (rd.sentence !== null && rd.sentence !== e.sentence)) continue;
       const spot = targetSpot(e.target);
       // 대상이 지금 화면(머리 띠 아래 ~ 창 아래)에 없으면 긋지 않는다 — 화면 밖까지 뻗는 선은 가리키는 것이 보이지 않는다
-      const viewTop = Math.max(0, document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0);
-      if (spot && spot.bottom > viewTop && spot.top < window.innerHeight) arrow = { e, rects, spot }; // 한 화면에 화살표는 하나 — 가장 나중 것
+      const w = widest(rects);
+      const wordOn = (!e.link && stuckBottom === viewTop) || (w.top >= stuckBottom - 1 && w.bottom > viewTop && w.top < window.innerHeight); // 연결 단계 글은 스크롤로 밀려날 수 있고 붙은 그림 뒤에 가려질 수도 있다 — 낱말도 보여야 긋는다
+      if (spot && wordOn && spot.bottom > viewTop && spot.top < window.innerHeight) cands.push({ e, rects, spot });
     }
+    // 한 화면에 화살표는 하나 — 글은 가장 나중 것, 연결 단계는 화면 가운데에 가장 가까운 낱말(스크롤하면 옮겨 간다)
+    const mid = (stuckBottom + window.innerHeight) / 2;
+    const dist = (c) => { const r = widest(c.rects); return Math.abs((r.top + r.bottom) / 2 - mid); };
+    if (cands.length) arrow = cands[0].e.link ? cands.reduce((a, b) => (dist(b) < dist(a) ? b : a)) : cands[cands.length - 1];
+    for (const e of entries) if (e.link && e !== arrow?.e) born.delete(`a:${e.key}`); // 비켜 났다가 다시 뽑히면 처음처럼 그린다
     for (const { e, rects } of shown) {
-      kids.push(timed(svg('path', { class: `point-under${arrow?.e === e ? '' : ' is-quiet'}`, pathLength: 1, d: underPath(rects, box) }), `u:${e.key}`, now));
+      const seen = rects.filter((r) => stuckBottom === viewTop || r.top >= stuckBottom - 1); // 붙은 그림 뒤에 가려진 낱말의 밑줄은 그림 위로 비어져 나오지 않게 긋지 않는다
+      if (!seen.length) continue;
+      kids.push(timed(svg('path', { class: `point-under${arrow?.e === e ? '' : ' is-quiet'}`, pathLength: 1, d: underPath(seen, box) }), `u:${e.key}`, now));
     }
+    layer.classList.toggle('over-fig', !!arrow && !!handles.get(arrow.e.target.blockId)?.el.classList.contains('is-stick'));
     let group = null;
     if (arrow) {
       const { e, rects, spot } = arrow;
@@ -132,7 +168,7 @@ export function createPointer({ flow, mod, steps, stepEls, handles, reading, red
         spot.ring
           ? t(svg('circle', { class: 'point-mark', pathLength: 1, cx: spot.ring.cx - box.left, cy: spot.ring.cy - box.top, r: spot.ring.r }))
           : spot.cell
-          ? t(svg('rect', { class: 'point-mark', pathLength: 1, x: spot.cell.left - box.left - 1, y: spot.cell.top - box.top - 1, width: spot.cell.width + 2, height: spot.cell.height + 2, rx: 4 }))
+          ? t(svg('rect', { class: 'point-mark', pathLength: 1, x: spot.cell.left - box.left - (spot.pad ?? 1), y: spot.cell.top - box.top - (spot.pad ?? 1), width: spot.cell.width + 2 * (spot.pad ?? 1), height: spot.cell.height + 2 * (spot.pad ?? 1), rx: spot.pad ? 8 : 4 }))
           : t(svg('path', { class: 'point-mark', pathLength: 1, d: underPath(spot.rects, box) })),
         t(svg('path', { class: 'point-arrow', pathLength: 1, d })),
         t(svg('path', { class: 'point-head', d: head })));

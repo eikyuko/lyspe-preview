@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 258" fill="none" stroke="#2a2926" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <defs><marker id="ah-compare" viewBox="0 0 18 18" refX="18" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L18 9 L0 18 Z" fill="#2a2926" stroke="none"/></marker></defs>
+  <rect x="2" y="2" width="396" height="254" rx="16" fill="#f6f4ec" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="28" y1="202" x2="372" y2="202" stroke="#8a867c" stroke-width="3"/>
+  <line data-draw="1" x1="40" y1="196" x2="40" y2="208" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="62.86" y1="196" x2="62.86" y2="208" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="85.71" y1="196" x2="85.71" y2="208" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="108.57" y1="196" x2="108.57" y2="208" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="131.43" y1="196" x2="131.43" y2="208" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="154.29" y1="196" x2="154.29" y2="208" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="177.14" y1="196" x2="177.14" y2="208" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="200" y1="196" x2="200" y2="208" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="222.86" y1="196" x2="222.86" y2="208" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="245.71" y1="196" x2="245.71" y2="208" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="268.57" y1="196" x2="268.57" y2="208" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="291.43" y1="196" x2="291.43" y2="208" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="314.29" y1="196" x2="314.29" y2="208" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="337.14" y1="196" x2="337.14" y2="208" stroke="#8a867c" stroke-width="2"/>
+  <line data-draw="1" x1="360" y1="196" x2="360" y2="208" stroke="#8a867c" stroke-width="2"/>
+  <text data-draw="1" x="62.86" y="238" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="400" fill="#2a2926" stroke="none">4</text>
+  <text data-draw="1" x="108.57" y="238" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="400" fill="#2a2926" stroke="none">6</text>
+  <text data-draw="1" x="154.29" y="238" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="400" fill="#2a2926" stroke="none">8</text>
+  <text data-draw="1" x="200" y="238" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="400" fill="#2a2926" stroke="none">10</text>
+  <text data-draw="1" x="245.71" y="238" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="400" fill="#2a2926" stroke="none">12</text>
+  <text data-draw="1" x="291.43" y="238" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="400" fill="#2a2926" stroke="none">14</text>
+  <text data-draw="1" x="337.14" y="238" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="400" fill="#2a2926" stroke="none">16</text>
+  <g data-part="mean"><line data-draw="3" x1="200" y1="44" x2="200" y2="218" stroke="#b3412f" stroke-width="5"/><text data-draw="3" x="200" y="34" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="#b3412f" stroke="none">평균</text></g>
+  <line data-draw="2" x1="28" y1="100" x2="372" y2="100" stroke="#cfcabd" stroke-width="2"/>
+  <circle data-draw="2" cx="131.43" cy="100" r="9" fill="#2f5d8c" stroke="#2a2926" stroke-width="2"/>
+  <circle data-draw="2" cx="177.14" cy="100" r="9" fill="#2f5d8c" stroke="#2a2926" stroke-width="2"/>
+  <circle data-draw="2" cx="200" cy="100" r="9" fill="#2f5d8c" stroke="#2a2926" stroke-width="2"/>
+  <circle data-draw="2" cx="222.86" cy="100" r="9" fill="#2f5d8c" stroke="#2a2926" stroke-width="2"/>
+  <circle data-draw="2" cx="268.57" cy="100" r="9" fill="#2f5d8c" stroke="#2a2926" stroke-width="2"/>
+  <text data-draw="4" data-part="row-ga" x="14" y="76" text-anchor="start" font-family="sans-serif" font-size="24" font-weight="700" fill="#2a2926" stroke="none">가반</text>
+  <line data-draw="2" x1="28" y1="162" x2="372" y2="162" stroke="#cfcabd" stroke-width="2"/>
+  <circle data-draw="2" cx="62.86" cy="162" r="9" fill="#2a2926" stroke="#2a2926" stroke-width="2"/>
+  <circle data-draw="2" cx="154.29" cy="162" r="9" fill="#2a2926" stroke="#2a2926" stroke-width="2"/>
+  <circle data-draw="2" cx="200" cy="162" r="9" fill="#2a2926" stroke="#2a2926" stroke-width="2"/>
+  <circle data-draw="2" cx="245.71" cy="162" r="9" fill="#2a2926" stroke="#2a2926" stroke-width="2"/>
+  <circle data-draw="2" cx="337.14" cy="162" r="9" fill="#2a2926" stroke="#2a2926" stroke-width="2"/>
+  <text data-draw="4" data-part="row-na" x="14" y="138" text-anchor="start" font-family="sans-serif" font-size="24" font-weight="700" fill="#2a2926" stroke="none">나반</text>
+</svg>

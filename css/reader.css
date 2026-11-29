@@ -70,6 +70,8 @@
 @keyframes point-fade { from { opacity: 1; } to { opacity: 0; } }
 .block-text { position: relative; z-index: 3; transition: opacity 0.2s ease-out; }
 .flow:not(.is-pointing) .point-layer { z-index: 2; }
+/* 붙는 그림(stick)을 가리키는 화살표는 그림 위로 — 붙은 그림이 글 블록(z 3)보다 위(z 5)라 그 아래에 두면 화살촉이 가려진다 */
+.flow .point-layer.over-fig { z-index: 6; }
 /* 그리는 0.7초 동안의 글은 0.4 — 0.72 는 사진에서 연해진 것이 거의 보이지 않았다(메인, 2026-11-28). 이 짧은 동안만 글 대비가 4.5:1 · 3:1 아래로 내려간다(제작 판단: 사용자 U-1128a 가 '연해지게'를 청했고, 다 그리면 곧 돌아온다). */
 .flow.is-pointing .block-text { opacity: 0.4; transition-duration: 0.15s; }
 @media (prefers-reduced-motion: reduce) {

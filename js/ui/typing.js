@@ -5,7 +5,8 @@
 // 나타나는 도중에 단위·속도가 바뀌면 남은 글부터 새 값으로 이어 간다(이미 나온 글은 그대로).
 // 문장마다 멈춤(stopAtSentences, K04 A180): 한 문장이 끝나면 문(gate)에 서서 next() 를 기다린다. finishSentence() 는 지금 문장까지만, finish() 는 단위 전체를 채운다.
 import { createRevealCursor } from '../core/reveal-plan.js';
-import { h } from './dom.js';
+import { glueSegments } from '../core/wrap.js';
+import { h, textNodes } from './dom.js';
 
 const HELD_RETRY_MS = 250;
 
@@ -15,8 +16,51 @@ export const sentenceSpan = (text) => h('span', { class: 'sent', text });
 
 // 다 나온(또는 바로 보이는) 글을 el 에 채운다. 문장이 하나면 지금처럼 글 한 덩어리.
 export function fillText(el, text, parts = [text]) {
-  if (parts.length < 2) el.textContent = text;
+  if (parts.length < 2) el.replaceChildren(...textNodes(text));
   else el.replaceChildren(...parts.map(sentenceSpan));
+}
+
+// 나오는 글을 받는 그릇: 완성된 글과 같은 덩어리 상자(span.nb, core/wrap.js)를 처음부터 만들어 나오는 도중과 다 나온 뒤의 줄 넘김이 같게 한다.
+// 글자는 늘 끝에 붙고(add), 조합 중인 글자는 끝에서 지운다(erase). 상자 안 글 노드는 자리가 정해져 있어 지운 글자가 다시 쓰일 때도 같은 노드로 간다.
+function makeSink(container, text) {
+  const segs = glueSegments(text);
+  const nodes = [];
+  let used = 0;
+  const locate = (pos) => {
+    let acc = 0;
+    for (let k = 0; k < segs.length; k += 1) { acc += segs[k].text.length; if (pos < acc) return [k, acc]; }
+    return [segs.length - 1, acc];
+  };
+  const nodeAt = (k) => {
+    if (!nodes[k]) {
+      nodes[k] = document.createTextNode('');
+      container.append(segs[k].nb ? h('span', { class: 'nb' }, nodes[k]) : nodes[k]);
+    }
+    return nodes[k];
+  };
+  return {
+    add(piece) {
+      let rest = piece;
+      while (rest !== '') {
+        const [k, end] = locate(used);
+        const take = rest.slice(0, end - used);
+        if (take === '') return;
+        nodeAt(k).data += take;
+        used += take.length;
+        rest = rest.slice(take.length);
+      }
+    },
+    erase(n) {
+      let left = n;
+      while (left > 0 && used > 0) {
+        const t = nodes[locate(used - 1)[0]];
+        const m = Math.min(left, t.data.length);
+        t.data = t.data.slice(0, t.data.length - m);
+        used -= m;
+        left -= m;
+      }
+    },
+  };
 }
 
 // stopAtSentences(K04 A180): 켜면 한 문장이 끝날 때마다 문(gate)에서 멈추고(타이머 없음), next() 가 다음 문장을 잇는다.
@@ -31,14 +75,14 @@ export function createTyper({ el, text, parts = [text], getSpeed, getUnit = () =
   let sentIndex = 0; // 지금 글자를 받는 문장
   let sentUsed = 0;  // 그 문장에서 이미 쓴 글자 수
   let typedEl = null;
-  let sentNodes = [];
+  let sentSinks = [];
   let timer = null;
   let paused = false;
   let done = false;
   let held = false;
   let early = false; // 다 나타나기 전에 '바로 펼치기'로 끝냈는가
-  let node = null;
-  let lastNode = null; // 마지막으로 글을 쓴 글 노드 — 조합 중인 음절을 그 자리에서 고쳐 쓴다
+  let sink = null; // 한 문장짜리 글의 그릇
+  let lastSink = null; // 마지막으로 글을 쓴 그릇 — 조합 중인 음절을 그 자리에서 고쳐 쓴다
 
   const state = () => ({ done, paused, held, early, gated, sentence: sentIndex }); // sentence: 지금(문에서는 방금 끝난) 문장 번호, 0부터
   const notify = () => onStateChange?.(state());
@@ -59,8 +103,8 @@ export function createTyper({ el, text, parts = [text], getSpeed, getUnit = () =
   // back: 조합 중인 앞 차례(타자)의 글자 수 — 지우고 새 차례를 쓴다(새 글자로 붙지 않는다).
   // 문(stop)에서 문장 끝을 넘는 조각은 끝까지만 쓰고, 못 쓴 나머지를 돌려준다(없으면 '').
   function write(piece, back = 0) {
-    if (back > 0) { lastNode.data = lastNode.data.slice(0, -back); sentUsed -= back; }
-    if (!multi) { node.data += piece; lastNode = node; return ''; }
+    if (back > 0) { lastSink.erase(back); sentUsed -= back; }
+    if (!multi) { sink.add(piece); lastSink = sink; return ''; }
     let rest = piece;
     while (rest !== '') {
       if (sentUsed === parts[sentIndex].length) {
@@ -68,16 +112,16 @@ export function createTyper({ el, text, parts = [text], getSpeed, getUnit = () =
         passing = false;
         sentIndex += 1; sentUsed = 0;
       }
-      if (sentNodes[sentIndex] === undefined) {
-        sentNodes[sentIndex] = document.createTextNode('');
-        const span = h('span', { class: 'sent' }, sentNodes[sentIndex]);
+      if (sentSinks[sentIndex] === undefined) {
+        const span = h('span', { class: 'sent' });
+        sentSinks[sentIndex] = makeSink(span, parts[sentIndex]);
         typedEl.querySelector('.is-writing')?.classList.remove('is-writing');
         span.classList.add('is-writing');
         typedEl.append(span);
       }
       const take = rest.slice(0, parts[sentIndex].length - sentUsed);
-      sentNodes[sentIndex].data += take;
-      lastNode = sentNodes[sentIndex];
+      sentSinks[sentIndex].add(take);
+      lastSink = sentSinks[sentIndex];
       sentUsed += take.length;
       rest = rest.slice(take.length);
     }
@@ -132,8 +176,8 @@ export function createTyper({ el, text, parts = [text], getSpeed, getUnit = () =
     start() {
       el.textContent = '';
       el.classList.add('is-typing');
-      node = document.createTextNode('');
-      typedEl = h('span', { class: multi ? 'typed typed-sentences' : 'typed', 'aria-hidden': 'true' }, multi ? null : node);
+      typedEl = h('span', { class: multi ? 'typed typed-sentences' : 'typed', 'aria-hidden': 'true' });
+      if (!multi) sink = makeSink(typedEl, text);
       el.append(h('span', { class: 'sr-only', text }), typedEl);
       if (cursor.done()) { complete(); return; }
       if (cursor.leadMs() > 0) schedule(cursor.leadMs()); else tick(); // 장면 첫 글자 앞의 틈(커서만 깜빡인다)

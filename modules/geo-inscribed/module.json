@@ -143,6 +143,7 @@
         "discriminate",
         "retrieve"
       ],
+      "figureFirst": true,
       "blocks": [
         {
           "type": "figure",
@@ -155,6 +156,24 @@
           "id": "s2t1",
           "units": [
             "원 위의 두 점 A, B 사이의 한 부분을 호 AB 라고 한다. 중심 O 에서 A 와 B 를 바라본 각 ∠AOB 는 호 AB 에 대한 중심각이다."
+          ],
+          "points": [
+            {
+              "unit": 0,
+              "word": "호 AB",
+              "to": {
+                "block": "s2f1",
+                "part": "arc"
+              }
+            },
+            {
+              "unit": 0,
+              "word": "중심각",
+              "to": {
+                "block": "s2f1",
+                "part": "central"
+              }
+            }
           ]
         },
         {
@@ -162,6 +181,16 @@
           "id": "s2t2",
           "units": [
             "호 AB 위에 있지 않은 원 위의 점 P 에서 A 와 B 를 바라본 각 ∠APB 는 호 AB 에 대한 원주각이다. 처음 물음에서 예상한 ∠APB 가 바로 이 원주각이다."
+          ],
+          "points": [
+            {
+              "unit": 0,
+              "word": "원주각",
+              "to": {
+                "block": "s2f1",
+                "part": "inscribed"
+              }
+            }
           ]
         },
         {
@@ -430,19 +459,31 @@
         "relate",
         "procedure"
       ],
+      "figureFirst": true,
       "blocks": [
         {
           "type": "text",
           "id": "s5t1",
           "units": [
             "중심 O 가 ∠APB 안에 있으면 반지름 OA, OP, OB 로 이등변삼각형 둘이 생긴다. P 에서 중심 O 를 지나는 선을 그어 원과 다시 만나는 점을 Q 라고 한다."
+          ],
+          "points": [
+            {
+              "unit": 0,
+              "word": "Q",
+              "to": {
+                "block": "s5f1",
+                "part": "q"
+              }
+            }
           ]
         },
         {
           "type": "figure",
           "id": "s5f1",
           "figure": "proof",
-          "alt": "원 O 위에 네 점 A, B, P, Q 가 있는 그림. P 는 위쪽, Q 는 아래쪽이고 선분 PQ 는 중심 O 를 지난다. A 는 왼쪽 아래, B 는 오른쪽 아래에 있다. P 에서 A, B 로 선분이, O 에서 A, B 로 반지름이 그어져 있다. P 에서 ∠APO 는 ‘a’, ∠BPO 는 ‘b’ 로 표시되어 있고, O 에서 ∠AOQ 는 ‘2a’, ∠BOQ 는 ‘2b’ 로 표시되어 있다."
+          "alt": "원 O 위에 네 점 A, B, P, Q 가 있는 그림. P 는 위쪽, Q 는 아래쪽이고 선분 PQ 는 중심 O 를 지난다. A 는 왼쪽 아래, B 는 오른쪽 아래에 있다. P 에서 A, B 로 선분이, O 에서 A, B 로 반지름이 그어져 있다. P 에서 ∠APO 는 ‘a’, ∠BPO 는 ‘b’ 로 표시되어 있고, O 에서 ∠AOQ 는 ‘2a’, ∠BOQ 는 ‘2b’ 로 표시되어 있다.",
+          "stick": true
         },
         {
           "type": "link",
@@ -463,31 +504,89 @@
               "id": "a",
               "label": "삼각형 OAP 의 두 밑각이 같다",
               "gives": "∠OAP = ∠OPA = 20°",
-              "why": "OA 와 OP 는 반지름이라 길이가 같으므로 삼각형 OAP 는 이등변삼각형이다. 이등변삼각형의 두 밑각은 같다."
+              "why": "OA 와 OP 는 반지름이라 길이가 같으므로 삼각형 OAP 는 이등변삼각형이다. 이등변삼각형의 두 밑각은 같다.",
+              "points": [
+                {
+                  "field": "gives",
+                  "word": "∠OPA",
+                  "to": {
+                    "block": "s5f1",
+                    "part": "ang-a"
+                  }
+                }
+              ]
             },
             {
               "id": "b",
               "label": "바깥각으로 ∠AOQ 를 구한다",
               "gives": "∠AOQ = 20° + 20° = 40°",
-              "why": "∠AOQ 는 삼각형 OAP 의 바깥각이다. 바깥각은 이웃하지 않은 두 안쪽 각 ∠OAP 와 ∠OPA 의 합과 같다."
+              "why": "∠AOQ 는 삼각형 OAP 의 바깥각이다. 바깥각은 이웃하지 않은 두 안쪽 각 ∠OAP 와 ∠OPA 의 합과 같다.",
+              "points": [
+                {
+                  "field": "gives",
+                  "word": "∠AOQ",
+                  "to": {
+                    "block": "s5f1",
+                    "part": "ang-2a"
+                  }
+                }
+              ]
             },
             {
               "id": "c",
               "label": "같은 방법으로 ∠BOQ 를 구한다",
               "gives": "∠OBP = ∠OPB = 30° 이므로 ∠BOQ = 30° + 30° = 60°",
-              "why": "OB 와 OP 도 반지름이라 삼각형 OBP 도 이등변삼각형이다. 그래서 같은 두 단계를 되풀이할 수 있다."
+              "why": "OB 와 OP 도 반지름이라 삼각형 OBP 도 이등변삼각형이다. 그래서 같은 두 단계를 되풀이할 수 있다.",
+              "points": [
+                {
+                  "field": "gives",
+                  "word": "∠OPB",
+                  "to": {
+                    "block": "s5f1",
+                    "part": "ang-b"
+                  }
+                },
+                {
+                  "field": "gives",
+                  "word": "∠BOQ",
+                  "to": {
+                    "block": "s5f1",
+                    "part": "ang-2b"
+                  }
+                }
+              ]
             },
             {
               "id": "d",
               "label": "두 각을 더해 ∠AOB 를 구한다",
               "gives": "∠AOB = 40° + 60° = 100°",
-              "why": "Q 는 호 AB 위에 있고 O 가 ∠APB 안에 있으므로 ∠AOB 는 ∠AOQ 와 ∠BOQ 를 합한 각이다."
+              "why": "Q 는 호 AB 위에 있고 O 가 ∠APB 안에 있으므로 ∠AOB 는 ∠AOQ 와 ∠BOQ 를 합한 각이다.",
+              "points": [
+                {
+                  "field": "gives",
+                  "word": "∠AOB",
+                  "to": {
+                    "block": "s5f1",
+                    "part": "ang-aob"
+                  }
+                }
+              ]
             },
             {
               "id": "e",
               "label": "원주각 ∠APB 와 견준다",
               "gives": "∠APB = 20° + 30° = 50° 이고, ∠AOB = 100° 는 그 두 배이다",
-              "why": "∠AOB = 2a + 2b = 2 × (a + b) = 2 × ∠APB 이다. a 와 b 가 20° 와 30° 가 아닌 어떤 크기여도 같으므로, 원주각은 중심각의 절반이다."
+              "why": "∠AOB = 2a + 2b = 2 × (a + b) = 2 × ∠APB 이다. a 와 b 가 20° 와 30° 가 아닌 어떤 크기여도 같으므로, 원주각은 중심각의 절반이다.",
+              "points": [
+                {
+                  "field": "gives",
+                  "word": "∠APB",
+                  "to": {
+                    "block": "s5f1",
+                    "part": "ang-apb"
+                  }
+                }
+              ]
             }
           ]
         },
