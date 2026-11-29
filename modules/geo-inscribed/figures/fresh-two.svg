@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 0 400 420" fill="none" stroke="#2a2926" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="102" y="2" width="396" height="416" rx="16" fill="#f6f4ec" stroke="#8a867c" stroke-width="2"/>
+  <circle data-draw="1" cx="300" cy="215" r="150" fill="none" stroke="#2a2926" stroke-width="3"/>
+  <line data-draw="2" x1="300" y1="215" x2="238.99" y2="77.97" stroke-width="3"/>
+  <line data-draw="2" x1="300" y1="215" x2="150.82" y2="230.68" stroke-width="3"/>
+  <line data-draw="2" x1="429.9" y1="290" x2="238.99" y2="77.97" stroke-width="3"/>
+  <line data-draw="2" x1="429.9" y1="290" x2="150.82" y2="230.68" stroke-width="3"/>
+  <line data-draw="2" x1="414.91" y1="118.58" x2="238.99" y2="77.97" stroke-width="3" stroke-dasharray="9 7"/>
+  <line data-draw="2" x1="414.91" y1="118.58" x2="150.82" y2="230.68" stroke-width="3" stroke-dasharray="9 7"/>
+  <path data-draw="3" data-angle="A-O-B" d="M 300 215 L 277.63 164.75 A 55 55 0 0 0 245.3 220.75 Z" fill="#9db4cf" stroke="#2a2926" stroke-width="2"/>
+  <text data-draw="4" x="228.99" y="184.5" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="#2a2926" stroke="none">?</text>
+  <path data-draw="3" data-angle="A-C-B" d="M 429.9 290 L 369.68 223.12 A 90 90 0 0 0 341.87 271.29 Z" fill="#f1cf8a" stroke="#2a2926" stroke-width="2"/>
+  <text data-draw="4" x="357.16" y="258.5" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="#2a2926" stroke="none">36°</text>
+  <path data-draw="3" data-angle="A-D-B" d="M 414.91 118.58 L 327.21 98.34 A 90 90 0 0 0 332.06 153.75 Z" fill="#a6c2a3" stroke="#2a2926" stroke-width="2"/>
+  <circle data-draw="3" data-pt="A" cx="238.99" cy="77.97" r="5" fill="#2a2926" stroke="none"/>
+  <circle data-draw="3" data-pt="B" cx="150.82" cy="230.68" r="5" fill="#2a2926" stroke="none"/>
+  <circle data-draw="3" data-pt="C" cx="429.9" cy="290" r="5" fill="#2a2926" stroke="none"/>
+  <circle data-draw="3" data-pt="D" cx="414.91" cy="118.58" r="5" fill="#2a2926" stroke="none"/>
+  <circle data-draw="3" data-pt="O" cx="300" cy="215" r="5" fill="#2a2926" stroke="none"/>
+  <text data-draw="4" x="227.6" y="62.89" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="#2a2926" stroke="none">A</text>
+  <text data-draw="4" x="122.98" y="244.11" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="#2a2926" stroke="none">B</text>
+  <text data-draw="4" x="454.15" y="314.5" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="#2a2926" stroke="none">C</text>
+  <text data-draw="4" x="436.36" y="111.08" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="#2a2926" stroke="none">D</text>
+  <text data-draw="4" x="320" y="206.8" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#2a2926" stroke="none">O</text>
+</svg>

@@ -247,5 +247,23 @@
     "needs": [],
     "order": 9,
     "next": "seq0-expand"
+  },
+  {
+    "id": "geo-inscribed",
+    "title": "원 ① 원주각은 중심각의 절반",
+    "kind": "relate",
+    "centralQuestion": "한 호에 대한 원주각은 그 호에 대한 중심각과 어떤 관계이고, 그 까닭은 무엇일까요?",
+    "version": "1.00",
+    "needs": [],
+    "order": 3
+  },
+  {
+    "id": "read-skim",
+    "title": "글 읽어내기 — 훑어서 뼈대를 어림하기",
+    "kind": "read",
+    "centralQuestion": "처음 보는 설명문에서 제목과 문단 첫 문장만 훑어 글의 뼈대를 어림하고, 그 뼈대의 꼴을 따라 중심 문장을 찾은 뒤, 다 읽고 어림을 고칠 수 있는가?",
+    "version": "1.00",
+    "needs": [],
+    "order": 2
   }
 ]

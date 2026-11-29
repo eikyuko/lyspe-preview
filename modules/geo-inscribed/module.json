@@ -1,0 +1,1388 @@
+{
+  "id": "geo-inscribed",
+  "version": "1.00",
+  "kind": "relate",
+  "order": 3,
+  "needs": [],
+  "title": "원 ① 원주각은 중심각의 절반",
+  "centralQuestion": "한 호에 대한 원주각은 그 호에 대한 중심각과 어떤 관계이고, 그 까닭은 무엇일까요?",
+  "prerequisites": [
+    "삼각형의 세 각의 합은 180° 이다.",
+    "이등변삼각형의 두 밑각은 같다.",
+    "삼각형의 바깥각은 이웃하지 않은 두 안쪽 각의 합과 같다."
+  ],
+  "ai": {
+    "scope": {
+      "in": "한 호에 대한 원주각은 그 호에 대한 중심각의 절반이라는 것과 그 까닭, 같은 호에 대한 원주각은 모두 같다는 것, 지름에 대한 원주각은 90° 라는 것",
+      "adjacent": [
+        "이등변삼각형의 밑각",
+        "삼각형의 바깥각",
+        "이 화면의 사용 방법"
+      ]
+    }
+  },
+  "names": [
+    "호",
+    "중심각",
+    "원주각",
+    "바깥각"
+  ],
+  "figures": {
+    "parts": {
+      "kind": "image",
+      "src": "figures/parts.svg",
+      "alt": "원 O 위에 세 점 A, B, P 가 있는 그림. A 와 B 는 원의 아래쪽에, P 는 위쪽에 있다. A 에서 B 까지 아래쪽 호가 굵게 그려져 있고 그림 아래에 ‘호 AB (굵은 곡선)’ 라고 적혀 있다. O 에서 A 와 B 로 반지름 둘이 그어져 있고 둘 사이의 각 안에 ‘중심각’ 이라고 적혀 있다. P 에서 A 와 B 로 선분 둘이 그어져 있고 둘 사이의 각 안에 ‘원주각’ 이라고 적혀 있다."
+    },
+    "angle-graph": {
+      "kind": "points",
+      "hideValues": true,
+      "alt": "가로가 중심각, 세로가 원주각인 점 그래프. 점 다섯 개가 왼쪽 아래에서 오른쪽 위로 한 줄 위에 놓여 있다. 가로 값이 30, 70, 110, 150, 170 일 때 세로 값은 차례로 15, 35, 55, 75, 85 이다.",
+      "x": {
+        "label": "중심각 (도)",
+        "min": 0,
+        "max": 180,
+        "step": 30
+      },
+      "y": {
+        "label": "원주각 (도)",
+        "min": 0,
+        "max": 90,
+        "step": 15
+      },
+      "series": [
+        {
+          "id": "g",
+          "label": "크기가 다른 원 다섯 개에서 잰 값",
+          "points": [
+            [
+              30,
+              15
+            ],
+            [
+              70,
+              35
+            ],
+            [
+              110,
+              55
+            ],
+            [
+              150,
+              75
+            ],
+            [
+              170,
+              85
+            ]
+          ]
+        }
+      ]
+    },
+    "proof": {
+      "kind": "image",
+      "src": "figures/proof.svg",
+      "alt": "원 O 위에 네 점 A, B, P, Q 가 있는 그림. P 는 위쪽, Q 는 아래쪽이고 선분 PQ 는 중심 O 를 지난다. A 는 왼쪽 아래, B 는 오른쪽 아래에 있다. P 에서 A, B 로 선분이, O 에서 A, B 로 반지름이 그어져 있다. P 에서 ∠APO 는 ‘a’, ∠BPO 는 ‘b’ 로 표시되어 있고, O 에서 ∠AOQ 는 ‘2a’, ∠BOQ 는 ‘2b’ 로 표시되어 있다."
+    },
+    "same-arc": {
+      "kind": "image",
+      "src": "figures/same-arc.svg",
+      "alt": "원 O 위에 네 점 A, B, P, S 가 있는 그림. A 와 B 는 원의 위쪽과 오른쪽에 있고, 중심각 ∠AOB 는 130° 로 적혀 있다. P 와 S 는 원의 아래쪽에 있고 호 AB 위에 있지 않다. P 에서 A, B 로 실선이, S 에서 A, B 로 점선이 그어져 있고 ∠APB 와 ∠ASB 가 부채꼴로 표시되어 있다. 두 각의 크기는 적혀 있지 않다."
+    },
+    "fresh-two": {
+      "kind": "image",
+      "src": "figures/fresh-two.svg",
+      "alt": "원 O 위에 네 점 A, B, C, D 가 있는 그림. A 와 B 는 원의 왼쪽 위에 가깝게 있고, 중심 O 에서 A, B 로 반지름이 그어져 있으며 ∠AOB 는 물음표로 표시되어 있다. C 는 원의 아래쪽 오른쪽에, D 는 오른쪽에 있다. C 에서 A, B 로 실선이 그어져 있고 ∠ACB 는 36° 로 적혀 있다. D 에서 A, B 로 점선이 그어져 있고 ∠ADB 는 크기가 적혀 있지 않다."
+    },
+    "diameter": {
+      "kind": "image",
+      "src": "figures/diameter.svg",
+      "alt": "원 O 위에 세 점 A, B, C 가 있는 그림. 선분 AB 는 중심 O 를 지나는 지름이고 A 는 왼쪽 끝, B 는 오른쪽 끝이다. C 는 원의 위쪽에 있고 선분 AC 와 CB 가 그어져 있다. A 에서 ∠CAB 는 28° 로 적혀 있고, B 에서 ∠ABC 는 물음표로 표시되어 있다."
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "먼저 예상해 보기",
+      "focus": [
+        "relate"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s1t1",
+          "units": [
+            "원 O 위에 두 점 A, B 가 있고, 중심 O 에서 A 와 B 를 바라본 각 ∠AOB 는 100° 이다. 원 위의 다른 점 P 에서 A 와 B 를 바라본 각을 ∠APB 라고 하자. P 는 선분 AB 에서 보아 O 와 같은 쪽에 있다."
+          ]
+        },
+        {
+          "type": "predict",
+          "id": "s1p1",
+          "work": [
+            "relate"
+          ],
+          "knowledge": [
+            "concept"
+          ],
+          "optional": true,
+          "prompt": "계산하기 전에 적어 본다. ∠APB 는 100° 보다 클까, 같을까, 작을까? 대략 몇 도일 것 같은지도 적는다. 모르겠으면 비워 두고 계속해도 된다."
+        },
+        {
+          "type": "text",
+          "id": "s1t2",
+          "units": [
+            "이 모듈은 ∠AOB 와 ∠APB 의 크기가 어떤 관계인지, 그리고 왜 그런지를 따진다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "호 · 중심각 · 원주각",
+      "focus": [
+        "attend",
+        "discriminate",
+        "retrieve"
+      ],
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "s2f1",
+          "figure": "parts",
+          "alt": "원 O 위에 세 점 A, B, P 가 있는 그림. A 와 B 는 원의 아래쪽에, P 는 위쪽에 있다. A 에서 B 까지 아래쪽 호가 굵게 그려져 있고 그림 아래에 ‘호 AB (굵은 곡선)’ 라고 적혀 있다. O 에서 A 와 B 로 반지름 둘이 그어져 있고 둘 사이의 각 안에 ‘중심각’ 이라고 적혀 있다. P 에서 A 와 B 로 선분 둘이 그어져 있고 둘 사이의 각 안에 ‘원주각’ 이라고 적혀 있다."
+        },
+        {
+          "type": "text",
+          "id": "s2t1",
+          "units": [
+            "원 위의 두 점 A, B 사이의 한 부분을 호 AB 라고 한다. 중심 O 에서 A 와 B 를 바라본 각 ∠AOB 는 호 AB 에 대한 중심각이다."
+          ]
+        },
+        {
+          "type": "text",
+          "id": "s2t2",
+          "units": [
+            "호 AB 위에 있지 않은 원 위의 점 P 에서 A 와 B 를 바라본 각 ∠APB 는 호 AB 에 대한 원주각이다. 처음 물음에서 예상한 ∠APB 가 바로 이 원주각이다."
+          ]
+        },
+        {
+          "type": "check",
+          "id": "s2c1",
+          "work": [
+            "attend",
+            "discriminate",
+            "retrieve"
+          ],
+          "knowledge": [
+            "fact"
+          ],
+          "prompt": "그림에서 호 AB 에 대한 원주각은 어느 각인가요?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "aob",
+                "label": "∠AOB"
+              },
+              {
+                "id": "apb",
+                "label": "∠APB"
+              },
+              {
+                "id": "oab",
+                "label": "∠OAB"
+              },
+              {
+                "id": "pab",
+                "label": "∠PAB"
+              }
+            ],
+            "value": "apb"
+          },
+          "misconceptions": [
+            {
+              "match": {
+                "kind": "choice",
+                "value": "aob"
+              },
+              "feedback": "∠AOB 는 중심 O 에서 A 와 B 를 바라본 각이어서 중심각입니다. 원주각은 원 위의 점에서 바라본 각입니다."
+            },
+            {
+              "match": {
+                "kind": "choice",
+                "value": "oab"
+              },
+              "feedback": "∠OAB 는 A 에서 O 와 B 를 이은 각입니다. 변 AO 가 중심 O 로 가므로 호 AB 의 두 끝 A, B 를 바라본 각이 아닙니다."
+            },
+            {
+              "match": {
+                "kind": "choice",
+                "value": "pab"
+              },
+              "feedback": "∠PAB 는 원 위의 점 A 에서 만든 각이지만 호 PB 를 바라보는 각입니다. 호 AB 의 두 끝을 모두 바라보는 각이어야 합니다."
+            }
+          ],
+          "hints": [
+            "원주각의 꼭짓점은 원 위에 있고, 그 점에서 호의 두 끝 A, B 를 바라봅니다.",
+            "꼭짓점이 호 AB 위에 있지 않은 점이어야 합니다."
+          ],
+          "solution": "호 AB 의 두 끝 A, B 를 호 AB 위에 있지 않은 원 위의 점 P 에서 바라본 각 ∠APB 가 원주각입니다."
+        },
+        {
+          "type": "text",
+          "id": "s2t3",
+          "units": [
+            "호의 두 끝을 중심 O 에서 바라본 각은 중심각이고, 호 위에 있지 않은 원 위의 점에서 바라본 각은 원주각이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "밑각과 바깥각 떠올리기",
+      "focus": [
+        "retrieve"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s3t1",
+          "units": [
+            "AB = AC 인 삼각형 ABC 는 이등변삼각형이고, 이때 ∠B 와 ∠C 는 서로 같다."
+          ]
+        },
+        {
+          "type": "check",
+          "id": "s3c1",
+          "work": [
+            "retrieve"
+          ],
+          "knowledge": [
+            "fact"
+          ],
+          "prompt": "삼각형 ABC 에서 AB = AC 이고 ∠A = 40° 이다. ∠B 는 몇 도인가요?",
+          "answer": {
+            "kind": "number",
+            "value": 70,
+            "unit": "°"
+          },
+          "misconceptions": [
+            {
+              "match": {
+                "kind": "number",
+                "value": 140
+              },
+              "feedback": "140° 는 ∠B 와 ∠C 를 합한 값입니다. ∠B 와 ∠C 는 같으므로 반으로 나누어야 합니다."
+            },
+            {
+              "match": {
+                "kind": "number",
+                "value": 40
+              },
+              "feedback": "∠A 와 같다고 보았습니다. 같은 것은 ∠B 와 ∠C 입니다."
+            }
+          ],
+          "hints": [
+            "삼각형의 세 각의 합은 180° 입니다.",
+            "∠B 와 ∠C 가 같으므로 ∠A 를 뺀 나머지를 둘로 나눕니다."
+          ],
+          "solution": "세 각의 합이 180° 이고 ∠B = ∠C 이므로 ∠B = (180° − 40°) ÷ 2 = 70° 입니다."
+        },
+        {
+          "type": "text",
+          "id": "s3t2",
+          "units": [
+            "삼각형의 한 변을 늘이면 바깥쪽에 생기는 각을 바깥각이라고 하고, 바깥각의 크기는 이웃하지 않은 두 안쪽 각의 합과 같다."
+          ]
+        },
+        {
+          "type": "check",
+          "id": "s3c2",
+          "work": [
+            "retrieve"
+          ],
+          "knowledge": [
+            "fact"
+          ],
+          "prompt": "삼각형 DEF 에서 ∠D = 35° 이고 ∠E = 45° 이다. 변 EF 를 F 쪽으로 늘였을 때 점 F 에 생기는 바깥각은 몇 도인가요?",
+          "answer": {
+            "kind": "number",
+            "value": 80,
+            "unit": "°"
+          },
+          "misconceptions": [
+            {
+              "match": {
+                "kind": "number",
+                "value": 100
+              },
+              "feedback": "100° 는 안쪽 각 ∠F 입니다. 바깥각은 ∠F 와 합해서 180° 가 되는 이웃한 각입니다."
+            },
+            {
+              "match": {
+                "kind": "number",
+                "value": 10
+              },
+              "feedback": "두 각의 차를 구했습니다. 바깥각은 이웃하지 않은 두 안쪽 각의 합입니다."
+            }
+          ],
+          "hints": [
+            "바깥각과 이웃하는 안쪽 각은 ∠F 입니다. 이웃하지 않는 안쪽 각은 ∠D 와 ∠E 입니다.",
+            "이웃하지 않은 두 안쪽 각을 더합니다."
+          ],
+          "solution": "바깥각은 이웃하지 않은 두 안쪽 각의 합이므로 35° + 45° = 80° 입니다."
+        },
+        {
+          "type": "text",
+          "id": "s3t3",
+          "units": [
+            "이등변삼각형의 두 밑각은 같고, 바깥각은 이웃하지 않은 두 안쪽 각의 합과 같다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "여러 원에서 재어 보기",
+      "focus": [
+        "relate",
+        "attend",
+        "monitor"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s4t1",
+          "units": [
+            "크기가 다른 원 다섯 개에서 한 호에 대한 중심각과 원주각을 각도기로 재어 점으로 찍었다. 가로는 중심각이고 세로는 원주각이다."
+          ]
+        },
+        {
+          "type": "figure",
+          "id": "s4f1",
+          "figure": "angle-graph",
+          "alt": "가로가 중심각, 세로가 원주각인 점 그래프. 점 다섯 개가 왼쪽 아래에서 오른쪽 위로 한 줄 위에 놓여 있다. 가로 값이 30, 70, 110, 150, 170 일 때 세로 값은 차례로 15, 35, 55, 75, 85 이다."
+        },
+        {
+          "type": "check",
+          "id": "s4c1",
+          "work": [
+            "relate",
+            "attend"
+          ],
+          "knowledge": [
+            "concept"
+          ],
+          "prompt": "다른 원에서도 점들이 같은 규칙으로 놓인다고 하자. 중심각이 90° 인 호에 대한 원주각은 몇 도일까요?",
+          "answer": {
+            "kind": "number",
+            "value": 45,
+            "unit": "°"
+          },
+          "misconceptions": [
+            {
+              "match": {
+                "kind": "number",
+                "value": 90
+              },
+              "feedback": "90° 는 중심각 자신입니다. 그래프의 점들은 세로 값이 가로 값과 같지 않습니다."
+            },
+            {
+              "match": {
+                "kind": "number",
+                "value": 180
+              },
+              "feedback": "세로 값을 가로 값의 두 배로 읽었습니다. 점들은 가로 값이 커질수록 세로 값이 그보다 작게 놓여 있습니다."
+            }
+          ],
+          "hints": [
+            "점마다 세로 값이 가로 값의 몇 분의 몇인지 견주어 봅니다.",
+            "가로 값 30 일 때 15, 70 일 때 35 를 견주어 봅니다."
+          ],
+          "solution": "다섯 점 모두 세로 값이 가로 값의 절반입니다. 중심각이 90° 이면 원주각은 45° 쯤입니다."
+        },
+        {
+          "type": "lookback",
+          "id": "s4r1",
+          "work": [
+            "monitor"
+          ],
+          "knowledge": [
+            "meta"
+          ],
+          "of": "s1p1",
+          "known": "다섯 원에서 중심각이 클수록 원주각도 컸다. 원의 크기가 달라도 같은 규칙이었다.",
+          "prompt": "처음에 적은 예상과 견주어 본다. ∠APB 가 100° 보다 컸는가, 작았는가? 그래프의 규칙으로는 중심각 100° 에 대한 원주각이 얼마쯤이라고 할 수 있을까?",
+          "promptEmpty": "예상을 비워 두었다면, 그래프의 규칙으로 중심각 100° 에 대한 원주각이 얼마쯤일지 지금 적어 본다."
+        },
+        {
+          "type": "text",
+          "id": "s4t2",
+          "units": [
+            "크기가 다른 다섯 원에서 모두 원주각은 중심각의 절반이었다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "왜 절반일까",
+      "focus": [
+        "relate",
+        "procedure"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s5t1",
+          "units": [
+            "중심 O 가 ∠APB 안에 있으면 반지름 OA, OP, OB 로 이등변삼각형 둘이 생긴다. P 에서 중심 O 를 지나는 선을 그어 원과 다시 만나는 점을 Q 라고 한다."
+          ]
+        },
+        {
+          "type": "figure",
+          "id": "s5f1",
+          "figure": "proof",
+          "alt": "원 O 위에 네 점 A, B, P, Q 가 있는 그림. P 는 위쪽, Q 는 아래쪽이고 선분 PQ 는 중심 O 를 지난다. A 는 왼쪽 아래, B 는 오른쪽 아래에 있다. P 에서 A, B 로 선분이, O 에서 A, B 로 반지름이 그어져 있다. P 에서 ∠APO 는 ‘a’, ∠BPO 는 ‘b’ 로 표시되어 있고, O 에서 ∠AOQ 는 ‘2a’, ∠BOQ 는 ‘2b’ 로 표시되어 있다."
+        },
+        {
+          "type": "link",
+          "id": "s5l1",
+          "work": [
+            "relate",
+            "procedure"
+          ],
+          "knowledge": [
+            "procedure",
+            "concept"
+          ],
+          "mode": "show",
+          "goal": "중심각 ∠AOB 가 원주각 ∠APB 의 몇 배인지",
+          "given": "∠APO = a = 20°, ∠BPO = b = 30° 이다. OA, OP, OB 는 모두 원의 반지름이다.",
+          "steps": [
+            {
+              "id": "a",
+              "label": "삼각형 OAP 의 두 밑각이 같다",
+              "gives": "∠OAP = ∠OPA = 20°",
+              "why": "OA 와 OP 는 반지름이라 길이가 같으므로 삼각형 OAP 는 이등변삼각형이다. 이등변삼각형의 두 밑각은 같다."
+            },
+            {
+              "id": "b",
+              "label": "바깥각으로 ∠AOQ 를 구한다",
+              "gives": "∠AOQ = 20° + 20° = 40°",
+              "why": "∠AOQ 는 삼각형 OAP 의 바깥각이다. 바깥각은 이웃하지 않은 두 안쪽 각 ∠OAP 와 ∠OPA 의 합과 같다."
+            },
+            {
+              "id": "c",
+              "label": "같은 방법으로 ∠BOQ 를 구한다",
+              "gives": "∠OBP = ∠OPB = 30° 이므로 ∠BOQ = 30° + 30° = 60°",
+              "why": "OB 와 OP 도 반지름이라 삼각형 OBP 도 이등변삼각형이다. 그래서 같은 두 단계를 되풀이할 수 있다."
+            },
+            {
+              "id": "d",
+              "label": "두 각을 더해 ∠AOB 를 구한다",
+              "gives": "∠AOB = 40° + 60° = 100°",
+              "why": "Q 는 호 AB 위에 있고 O 가 ∠APB 안에 있으므로 ∠AOB 는 ∠AOQ 와 ∠BOQ 를 합한 각이다."
+            },
+            {
+              "id": "e",
+              "label": "원주각 ∠APB 와 견준다",
+              "gives": "∠APB = 20° + 30° = 50° 이고, ∠AOB = 100° 는 그 두 배이다",
+              "why": "∠AOB = 2a + 2b = 2 × (a + b) = 2 × ∠APB 이다. a 와 b 가 20° 와 30° 가 아닌 어떤 크기여도 같으므로, 원주각은 중심각의 절반이다."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "id": "s5c1",
+          "explain": true,
+          "work": [
+            "relate"
+          ],
+          "knowledge": [
+            "concept"
+          ],
+          "prompt": "연결의 둘째 단계에서 ∠AOQ 가 20° 의 두 배인 40° 가 되는 까닭으로 알맞은 것은 무엇인가요?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "same",
+                "label": "∠AOQ 와 ∠APO 는 같은 호를 바라보는 각이어서 크기가 같아야 하기 때문이다"
+              },
+              {
+                "id": "center",
+                "label": "O 가 원의 중심이므로 O 에서 잰 각은 언제나 두 배가 되기 때문이다"
+              },
+              {
+                "id": "sum",
+                "label": "삼각형 OAP 의 세 각의 합이 180° 이므로 180° 에서 20° 를 빼 둘로 나눈 값이기 때문이다"
+              },
+              {
+                "id": "ext",
+                "label": "∠AOQ 는 삼각형 OAP 의 바깥각이고, 이웃하지 않은 두 안쪽 각이 각각 20° 이기 때문이다"
+              }
+            ],
+            "value": "ext"
+          },
+          "misconceptions": [
+            {
+              "match": {
+                "kind": "choice",
+                "value": "same"
+              },
+              "feedback": "크기가 같다면 ∠AOQ 도 20° 여야 하는데 연결에서는 40° 입니다. ∠AOQ 는 중심 O 에서 잰 각이고 ∠APO 는 P 에서 잰 각이어서, 두 각의 크기가 같지 않습니다."
+            },
+            {
+              "match": {
+                "kind": "choice",
+                "value": "center"
+              },
+              "feedback": "‘중심각이 두 배다’ 는 것은 지금 보이려는 결론입니다. 결론을 까닭으로 쓸 수는 없습니다. 이 단계의 두 배는 바깥각의 성질에서 나옵니다."
+            },
+            {
+              "match": {
+                "kind": "choice",
+                "value": "sum"
+              },
+              "feedback": "이 식으로는 80° 가 나옵니다. 세 각의 합은 이 단계에서 쓰이지 않습니다. 이 단계는 바깥각이 두 안쪽 각의 합이라는 것을 씁니다."
+            }
+          ],
+          "hints": [
+            "∠AOQ 는 삼각형 OAP 의 한 변 PO 를 O 쪽으로 늘였을 때 생기는 각입니다.",
+            "이웃하지 않은 두 안쪽 각이 어느 각인지 찾습니다."
+          ],
+          "solution": "PO 를 O 쪽으로 늘인 선 위의 점이 Q 이므로 ∠AOQ 는 삼각형 OAP 의 바깥각입니다. 바깥각은 이웃하지 않은 두 안쪽 각 ∠OAP 와 ∠OPA 의 합이고, 둘 다 20° 이므로 40° 입니다."
+        },
+        {
+          "type": "text",
+          "id": "s5t2",
+          "units": [
+            "중심각 ∠AOB 는 2a + 2b 이고 원주각 ∠APB 는 a + b 이므로, 중심각은 원주각의 두 배이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "수로 써 보고 다른 경우 보기",
+      "focus": [
+        "procedure",
+        "hold"
+      ],
+      "blocks": [
+        {
+          "type": "check",
+          "id": "s6c1",
+          "work": [
+            "procedure",
+            "hold"
+          ],
+          "knowledge": [
+            "procedure"
+          ],
+          "prompt": "같은 그림에서 ∠APO = 25°, ∠BPO = 35° 이면 중심각 ∠AOB 는 몇 도인가요?",
+          "answer": {
+            "kind": "number",
+            "value": 120,
+            "unit": "°"
+          },
+          "misconceptions": [
+            {
+              "match": {
+                "kind": "number",
+                "value": 60
+              },
+              "feedback": "60° 는 원주각 ∠APB 입니다. 이 문항이 묻는 것은 그 두 배인 중심각입니다."
+            },
+            {
+              "match": {
+                "kind": "number",
+                "value": 85
+              },
+              "feedback": "∠AOQ 만 두 배로 하고 ∠BOQ 는 35° 그대로 더했습니다. ∠BOQ 도 70° 입니다."
+            }
+          ],
+          "hints": [
+            "∠AOQ 와 ∠BOQ 를 각각 구합니다. 각각 ∠APO 와 ∠BPO 의 몇 배인가요?",
+            "두 각을 더하면 ∠AOB 입니다."
+          ],
+          "solution": "∠AOQ = 2 × 25° = 50°, ∠BOQ = 2 × 35° = 70° 이므로 ∠AOB = 120° 입니다."
+        },
+        {
+          "type": "text",
+          "id": "s6t1",
+          "units": [
+            "그래서 한 호에 대한 원주각의 크기는 그 호에 대한 중심각의 크기의 절반이다. 중심 O 가 ∠APB 의 한 변 위에 있으면 이등변삼각형 하나로 같은 방법이 된다. O 가 ∠APB 바깥에 있어도 절반이지만, 그때는 두 각을 더하는 대신 빼서 보인다(여기서는 다루지 않는다)."
+          ]
+        },
+        {
+          "type": "check",
+          "id": "s6c2",
+          "work": [
+            "procedure"
+          ],
+          "knowledge": [
+            "concept",
+            "procedure"
+          ],
+          "prompt": "변 PB 가 중심 O 를 지나고 ∠AOB = 64° 이다. ∠APB 는 몇 도인가요?",
+          "answer": {
+            "kind": "number",
+            "value": 32,
+            "unit": "°"
+          },
+          "misconceptions": [
+            {
+              "match": {
+                "kind": "number",
+                "value": 64
+              },
+              "feedback": "64° 는 중심각 자신입니다. 원주각은 중심각의 절반입니다."
+            },
+            {
+              "match": {
+                "kind": "number",
+                "value": 128
+              },
+              "feedback": "두 배로 계산했습니다. 중심각이 원주각의 두 배이므로, 원주각을 구할 때는 절반으로 나눕니다."
+            },
+            {
+              "match": {
+                "kind": "number",
+                "value": 116
+              },
+              "feedback": "116° 는 삼각형 OAP 의 안쪽 각 ∠AOP 입니다. ∠AOB 는 이 삼각형의 바깥각입니다."
+            }
+          ],
+          "hints": [
+            "삼각형 OAP 에서 OA = OP 이므로 두 밑각 ∠OAP 와 ∠OPA 가 같습니다.",
+            "∠AOB 는 삼각형 OAP 의 바깥각입니다."
+          ],
+          "solution": "삼각형 OAP 에서 ∠OAP = ∠OPA 이고, 바깥각 ∠AOB 는 두 밑각의 합이므로 ∠AOB = 2 × ∠APB 입니다. 그래서 ∠APB = 64° ÷ 2 = 32° 입니다."
+        },
+        {
+          "type": "text",
+          "id": "s6t2",
+          "units": [
+            "중심 O 가 변 위에 있을 때에도 같은 방법으로 중심각은 원주각의 두 배가 된다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "title": "같은 호의 다른 점",
+      "focus": [
+        "relate",
+        "procedure"
+      ],
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "s7f1",
+          "figure": "same-arc",
+          "alt": "원 O 위에 네 점 A, B, P, S 가 있는 그림. A 와 B 는 원의 위쪽과 오른쪽에 있고, 중심각 ∠AOB 는 130° 로 적혀 있다. P 와 S 는 원의 아래쪽에 있고 호 AB 위에 있지 않다. P 에서 A, B 로 실선이, S 에서 A, B 로 점선이 그어져 있고 ∠APB 와 ∠ASB 가 부채꼴로 표시되어 있다. 두 각의 크기는 적혀 있지 않다."
+        },
+        {
+          "type": "text",
+          "id": "s7t1",
+          "units": [
+            "중심각 ∠AOB 의 크기가 정해지면 원주각은 그 절반으로 정해진다. 그래서 호 AB 위에 있지 않은 원 위의 점이 어디에 있든, 같은 호에 대한 원주각은 모두 같다."
+          ]
+        },
+        {
+          "type": "check",
+          "id": "s7c1",
+          "whatIf": true,
+          "work": [
+            "relate",
+            "procedure"
+          ],
+          "knowledge": [
+            "concept"
+          ],
+          "prompt": "중심각 ∠AOB 가 130° 이다. 원 위의 점 P 에서 ∠APB 를 구한 뒤, P 를 호 AB 위에 있지 않은 다른 점 S 로 옮긴다. ∠ASB 는 몇 도인가요?",
+          "answer": {
+            "kind": "number",
+            "value": 65,
+            "unit": "°"
+          },
+          "misconceptions": [
+            {
+              "match": {
+                "kind": "number",
+                "value": 130
+              },
+              "feedback": "130° 는 중심각 자신입니다. 원주각은 중심각의 절반입니다."
+            },
+            {
+              "match": {
+                "kind": "number",
+                "value": 260
+              },
+              "feedback": "두 배로 계산했습니다. 원주각은 중심각의 두 배가 아니라 절반입니다."
+            },
+            {
+              "match": {
+                "kind": "number",
+                "value": 115
+              },
+              "feedback": "115° 는 반대쪽 호의 중심각 230° 의 절반입니다. P 와 S 는 호 AB 를 바라보므로 130° 의 절반을 써야 합니다."
+            }
+          ],
+          "hints": [
+            "P 와 S 는 모두 같은 호 AB 에 대한 원주각의 꼭짓점입니다.",
+            "같은 호에 대한 원주각은 모두 중심각을 같은 방식으로 나눈 값입니다."
+          ],
+          "solution": "∠ASB 도 호 AB 에 대한 원주각이므로 ∠APB 와 같고, 중심각의 절반인 130° ÷ 2 = 65° 입니다."
+        },
+        {
+          "type": "text",
+          "id": "s7t2",
+          "units": [
+            "같은 호에 대한 원주각은 원 위의 어느 점에서 재어도 같다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "title": "호가 반원이 되면",
+      "focus": [
+        "relate",
+        "procedure"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s8t1",
+          "units": [
+            "호 AB 가 반원이면 선분 AB 가 중심 O 를 지난다. 이때에도 중심각과 원주각의 관계는 그대로이다."
+          ]
+        },
+        {
+          "type": "check",
+          "id": "s8c1",
+          "whatIf": true,
+          "work": [
+            "relate",
+            "procedure"
+          ],
+          "knowledge": [
+            "concept"
+          ],
+          "prompt": "호 AB 가 반원이 되도록 A 와 B 를 옮겼다. 선분 AB 는 중심 O 를 지나고 중심각 ∠AOB 는 180° 이다. 원 위의 점 P 에서 ∠APB 는 몇 도인가요?",
+          "answer": {
+            "kind": "number",
+            "value": 90,
+            "unit": "°"
+          },
+          "misconceptions": [
+            {
+              "match": {
+                "kind": "number",
+                "value": 180
+              },
+              "feedback": "180° 는 중심각 자신입니다. 원주각은 중심각의 절반입니다."
+            },
+            {
+              "match": {
+                "kind": "number",
+                "value": 45
+              },
+              "feedback": "45° 는 절반의 절반입니다. 절반은 한 번만 합니다."
+            }
+          ],
+          "hints": [
+            "반원의 중심각은 선분 AB 가 일직선이 되는 각입니다.",
+            "원주각은 중심각의 절반입니다."
+          ],
+          "solution": "중심각이 180° 이므로 원주각은 180° ÷ 2 = 90° 입니다. 지름에 대한 원주각은 이 하나에서 나옵니다."
+        },
+        {
+          "type": "text",
+          "id": "s8t2",
+          "units": [
+            "지름에 대한 원주각은 중심각의 절반이어서 직각이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "title": "처음 보는 그림 ① 호와 각",
+      "focus": [
+        "integrate",
+        "relate"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s9t1",
+          "units": [
+            "그림의 모양과 방향이 달라져도 호와 그 호를 바라보는 두 각이 있으면 같은 관계를 쓴다."
+          ]
+        },
+        {
+          "type": "figure",
+          "id": "s9f1",
+          "figure": "fresh-two",
+          "alt": "원 O 위에 네 점 A, B, C, D 가 있는 그림. A 와 B 는 원의 왼쪽 위에 가깝게 있고, 중심 O 에서 A, B 로 반지름이 그어져 있으며 ∠AOB 는 물음표로 표시되어 있다. C 는 원의 아래쪽 오른쪽에, D 는 오른쪽에 있다. C 에서 A, B 로 실선이 그어져 있고 ∠ACB 는 36° 로 적혀 있다. D 에서 A, B 로 점선이 그어져 있고 ∠ADB 는 크기가 적혀 있지 않다."
+        },
+        {
+          "type": "transfer",
+          "id": "s9q1",
+          "fresh": true,
+          "unaided": true,
+          "work": [
+            "integrate",
+            "relate"
+          ],
+          "knowledge": [
+            "concept"
+          ],
+          "prompt": "그림에서 호 AB 에 대한 원주각 ∠ACB 는 36° 이다.",
+          "parts": [
+            {
+              "id": "p1",
+              "label": "호 AB 에 대한 중심각 ∠AOB 는 몇 도인가요?",
+              "answer": {
+                "kind": "choice",
+                "options": [
+                  {
+                    "id": "d18",
+                    "label": "18°"
+                  },
+                  {
+                    "id": "d36",
+                    "label": "36°"
+                  },
+                  {
+                    "id": "d72",
+                    "label": "72°"
+                  },
+                  {
+                    "id": "d144",
+                    "label": "144°"
+                  }
+                ],
+                "value": "d72"
+              },
+              "misconceptions": [
+                {
+                  "match": {
+                    "kind": "choice",
+                    "value": "d18"
+                  },
+                  "feedback": "18° 는 주어진 36° 를 절반으로 줄인 값입니다. 절반이 되는 것은 원주각이고, 이 문항은 중심각을 묻습니다. 중심각은 원주각의 두 배입니다."
+                },
+                {
+                  "match": {
+                    "kind": "choice",
+                    "value": "d36"
+                  },
+                  "feedback": "36° 는 원주각 자신입니다. 중심각은 원주각과 같지 않고 그 두 배입니다."
+                },
+                {
+                  "match": {
+                    "kind": "choice",
+                    "value": "d144"
+                  },
+                  "feedback": "144° 는 반대쪽 큰 호에 대한 원주각 (360° − 72°) ÷ 2 입니다. 이 문항은 작은 호 AB 에 대한 중심각을 묻습니다."
+                }
+              ]
+            },
+            {
+              "id": "p2",
+              "label": "점 D 에서 호 AB 를 바라본 각 ∠ADB 의 크기는 ∠ACB 와 견주어 어떤가요?",
+              "answer": {
+                "kind": "choice",
+                "options": [
+                  {
+                    "id": "same",
+                    "label": "크기가 같다. 같은 호 AB 에 대한 원주각이기 때문이다"
+                  },
+                  {
+                    "id": "twice",
+                    "label": "∠ACB 의 두 배이다. 원주각은 두 배가 되기 때문이다"
+                  },
+                  {
+                    "id": "half",
+                    "label": "∠ACB 의 절반이다. 원주각은 중심각의 절반이기 때문이다"
+                  },
+                  {
+                    "id": "depends",
+                    "label": "D 의 자리에 따라 달라진다. 점이 호에서 멀수록 각이 작아지기 때문이다"
+                  }
+                ],
+                "value": "same"
+              },
+              "misconceptions": [
+                {
+                  "match": {
+                    "kind": "choice",
+                    "value": "twice"
+                  },
+                  "feedback": "두 배가 되는 것은 원주각이 아니라 중심각입니다. ∠ADB 와 ∠ACB 는 둘 다 원주각입니다."
+                },
+                {
+                  "match": {
+                    "kind": "choice",
+                    "value": "half"
+                  },
+                  "feedback": "절반이 되는 것은 중심각에서 원주각으로 갈 때입니다. 원주각끼리는 절반 관계가 없습니다."
+                },
+                {
+                  "match": {
+                    "kind": "choice",
+                    "value": "depends"
+                  },
+                  "feedback": "원주각은 호 AB 의 중심각이 정해지면 그 절반으로 정해지므로 같은 호 위의 어느 점에서도 같습니다. 점과 호 사이의 거리는 상관이 없습니다."
+                }
+              ]
+            }
+          ],
+          "hints": [
+            "먼저 호 AB 에 대한 각이 어느 것이 중심각이고 어느 것이 원주각인지 찾습니다.",
+            "중심각과 원주각 가운데 어느 쪽이 절반인지 떠올립니다. 같은 호에 대한 원주각끼리는 어떤 관계였나요?"
+          ],
+          "solution": "∠ACB 는 호 AB 에 대한 원주각이므로 중심각 ∠AOB 는 그 두 배인 72° 입니다. ∠ADB 도 같은 호 AB 에 대한 원주각이어서 ∠ACB 와 크기가 같습니다."
+        },
+        {
+          "type": "text",
+          "id": "s9t2",
+          "units": [
+            "같은 호에 대한 중심각은 원주각의 두 배이고, 같은 호에 대한 원주각은 모두 같다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "처음 보는 그림 ② 지름",
+      "focus": [
+        "integrate",
+        "procedure"
+      ],
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "s10f1",
+          "figure": "diameter",
+          "alt": "원 O 위에 세 점 A, B, C 가 있는 그림. 선분 AB 는 중심 O 를 지나는 지름이고 A 는 왼쪽 끝, B 는 오른쪽 끝이다. C 는 원의 위쪽에 있고 선분 AC 와 CB 가 그어져 있다. A 에서 ∠CAB 는 28° 로 적혀 있고, B 에서 ∠ABC 는 물음표로 표시되어 있다."
+        },
+        {
+          "type": "check",
+          "id": "s10c1",
+          "fresh": true,
+          "work": [
+            "integrate",
+            "procedure"
+          ],
+          "knowledge": [
+            "concept",
+            "procedure"
+          ],
+          "prompt": "선분 AB 는 원 O 의 지름이고 C 는 원 위의 점이다. ∠CAB = 28° 일 때 ∠ABC 는 몇 도인가요?",
+          "answer": {
+            "kind": "number",
+            "value": 62,
+            "unit": "°"
+          },
+          "misconceptions": [
+            {
+              "match": {
+                "kind": "number",
+                "value": 56
+              },
+              "feedback": "56° 는 호 CB 의 중심각입니다. 이 문항이 묻는 ∠ABC 는 삼각형 ABC 의 안쪽 각입니다."
+            },
+            {
+              "match": {
+                "kind": "number",
+                "value": 152
+              },
+              "feedback": "152° 는 ∠CAB 와 합해서 180° 가 되는 값입니다. 삼각형에서는 세 각을 모두 더해 180° 입니다."
+            },
+            {
+              "match": {
+                "kind": "number",
+                "value": 28
+              },
+              "feedback": "28° 는 ∠CAB 자신입니다. ∠ABC 가 같다고 볼 근거가 없습니다."
+            }
+          ],
+          "hints": [
+            "지름 AB 에 대한 원주각 ∠ACB 는 몇 도인지 먼저 구합니다.",
+            "삼각형 ABC 의 세 각의 합은 180° 입니다."
+          ],
+          "solution": "지름에 대한 원주각이므로 ∠ACB = 90° 입니다. 삼각형 ABC 의 세 각의 합이 180° 이므로 ∠ABC = 180° − 90° − 28° = 62° 입니다."
+        },
+        {
+          "type": "text",
+          "id": "s10t2",
+          "units": [
+            "지름에 대한 원주각은 직각이므로 나머지 두 각의 합도 직각이다."
+          ]
+        }
+      ]
+    }
+  ],
+  "preCheck": {
+    "intro": "시작하기 전에 세 문항을 풉니다. 모르면 ‘모르겠다’를 누르면 됩니다. 각의 크기는 숫자로 적습니다.",
+    "items": [
+      {
+        "id": "pc1",
+        "work": [
+          "retrieve"
+        ],
+        "knowledge": [
+          "fact"
+        ],
+        "prompt": "삼각형 ABC 에서 AB = AC 이고 ∠A = 52° 이다. ∠B 는 몇 도인가요?",
+        "answer": {
+          "kind": "number",
+          "value": 64,
+          "unit": "°"
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 128
+            },
+            "feedback": "∠B 와 ∠C 를 합한 값입니다. ∠B 만 구하려면 반으로 나눕니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 52
+            },
+            "feedback": "∠A 와 같다고 보았습니다. 같은 것은 ∠B 와 ∠C 입니다."
+          }
+        ],
+        "solution": "세 각의 합이 180° 이고 ∠B = ∠C 이므로 ∠B = (180° − 52°) ÷ 2 = 64° 입니다."
+      },
+      {
+        "id": "pc2",
+        "work": [
+          "retrieve"
+        ],
+        "knowledge": [
+          "fact"
+        ],
+        "prompt": "삼각형 DEF 에서 ∠D = 24° 이고 ∠E = 51° 이다. 변 EF 를 F 쪽으로 늘였을 때 점 F 에 생기는 바깥각은 몇 도인가요?",
+        "answer": {
+          "kind": "number",
+          "value": 75,
+          "unit": "°"
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 105
+            },
+            "feedback": "안쪽 각 ∠F 입니다. 바깥각은 이웃하지 않은 두 안쪽 각의 합입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 27
+            },
+            "feedback": "두 각의 차를 구했습니다. 바깥각은 합입니다."
+          }
+        ],
+        "solution": "바깥각은 이웃하지 않은 두 안쪽 각의 합이므로 24° + 51° = 75° 입니다."
+      },
+      {
+        "id": "pc3",
+        "work": [
+          "relate"
+        ],
+        "knowledge": [
+          "concept"
+        ],
+        "prompt": "원 O 에서 호 AB 에 대한 중심각 ∠AOB 가 110° 이다. 같은 호에 대한 원주각 ∠APB 는 몇 도인가요? (원주각은 호 AB 위에 있지 않은 원 위의 점 P 에서 A 와 B 를 바라본 각입니다.)",
+        "answer": {
+          "kind": "number",
+          "value": 55,
+          "unit": "°"
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 110
+            },
+            "feedback": "중심각 자신입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 220
+            },
+            "feedback": "두 배로 계산했습니다."
+          }
+        ],
+        "solution": "한 호에 대한 원주각은 중심각의 절반이므로 110° ÷ 2 = 55° 입니다."
+      }
+    ]
+  },
+  "delayedCheck": {
+    "intro": "지난번에 한 연습과 같은 꼴의 문항 세 개를 풉니다. 도움 없이 한 번씩 답합니다.",
+    "afterDays": 7,
+    "items": [
+      {
+        "id": "dc1",
+        "work": [
+          "relate",
+          "procedure"
+        ],
+        "knowledge": [
+          "concept"
+        ],
+        "prompt": "원 O 에서 호 AB 에 대한 원주각 ∠APB 가 38° 이다. 같은 호에 대한 중심각 ∠AOB 는 몇 도인가요?",
+        "answer": {
+          "kind": "number",
+          "value": 76,
+          "unit": "°"
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 19
+            },
+            "feedback": "절반으로 줄였습니다. 중심각은 원주각의 두 배입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 38
+            },
+            "feedback": "원주각과 같다고 보았습니다."
+          }
+        ],
+        "solution": "중심각은 원주각의 두 배이므로 38° × 2 = 76° 입니다."
+      },
+      {
+        "id": "dc2",
+        "work": [
+          "relate",
+          "procedure"
+        ],
+        "knowledge": [
+          "concept"
+        ],
+        "prompt": "원 O 에서 호 AB 에 대한 중심각이 142° 이다. 호 AB 위에 있지 않은 원 위의 점 Q 에서 A 와 B 를 바라본 각 ∠AQB 는 몇 도인가요?",
+        "answer": {
+          "kind": "number",
+          "value": 71,
+          "unit": "°"
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 142
+            },
+            "feedback": "중심각 자신입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 284
+            },
+            "feedback": "두 배로 계산했습니다."
+          }
+        ],
+        "solution": "∠AQB 는 호 AB 에 대한 원주각이므로 중심각 142° 의 절반인 71° 입니다."
+      },
+      {
+        "id": "dc3",
+        "work": [
+          "integrate",
+          "procedure"
+        ],
+        "knowledge": [
+          "concept",
+          "procedure"
+        ],
+        "prompt": "선분 AB 는 원 O 의 지름이고 C 는 원 위의 점이다. ∠CAB = 34° 일 때 ∠ABC 는 몇 도인가요?",
+        "answer": {
+          "kind": "number",
+          "value": 56,
+          "unit": "°"
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 146
+            },
+            "feedback": "∠CAB 와 합해서 180° 가 되는 값입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 34
+            },
+            "feedback": "∠CAB 자신입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 68
+            },
+            "feedback": "호 CB 의 중심각입니다."
+          }
+        ],
+        "solution": "∠ACB 는 지름에 대한 원주각이므로 직각입니다. 직각 삼각형에서 나머지 두 각의 합이 직각이므로 ∠ABC 는 직각에서 34° 를 뺀 56° 입니다."
+      }
+    ]
+  },
+  "review": {
+    "minutes": 6,
+    "items": [
+      {
+        "id": "rv1",
+        "work": [
+          "relate"
+        ],
+        "knowledge": [
+          "concept"
+        ],
+        "prompt": "원 O 에서 호 AB 에 대한 중심각 ∠AOB 가 84° 이다. 같은 호에 대한 원주각 ∠APB 는 몇 도인가요?",
+        "answer": {
+          "kind": "number",
+          "value": 42,
+          "unit": "°"
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 84
+            },
+            "feedback": "중심각 자신입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 168
+            },
+            "feedback": "두 배로 계산했습니다. 원주각은 중심각의 절반입니다."
+          }
+        ],
+        "feedback": "원주각은 중심각의 절반이므로 84° ÷ 2 = 42° 입니다."
+      },
+      {
+        "id": "rv2",
+        "work": [
+          "relate",
+          "procedure"
+        ],
+        "knowledge": [
+          "concept"
+        ],
+        "prompt": "원 O 에서 호 AB 에 대한 원주각 ∠APB 가 27° 이다. 같은 호에 대한 중심각 ∠AOB 는 몇 도인가요?",
+        "answer": {
+          "kind": "number",
+          "value": 54,
+          "unit": "°"
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 27
+            },
+            "feedback": "원주각 자신입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 13.5
+            },
+            "feedback": "절반으로 줄였습니다. 중심각은 원주각의 두 배입니다."
+          }
+        ],
+        "feedback": "중심각은 원주각의 두 배이므로 27° × 2 = 54° 입니다."
+      },
+      {
+        "id": "rv3",
+        "work": [
+          "relate"
+        ],
+        "knowledge": [
+          "concept"
+        ],
+        "prompt": "원 O 에서 호 AB 에 대한 중심각 ∠AOB 가 98° 이다. 원 위의 점 P 에서 ∠APB 를 구한 뒤 P 를 호 AB 위에 있지 않은 다른 점 Q 로 옮긴다. ∠AQB 는 몇 도인가요?",
+        "answer": {
+          "kind": "number",
+          "value": 49,
+          "unit": "°"
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 98
+            },
+            "feedback": "중심각 자신입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 131
+            },
+            "feedback": "반대쪽 호의 중심각 262° 의 절반입니다. 이 문항은 호 AB 를 바라봅니다."
+          }
+        ],
+        "feedback": "∠AQB 도 호 AB 에 대한 원주각이어서 ∠APB 와 같고, 중심각 98° 의 절반인 49° 입니다."
+      },
+      {
+        "id": "rv4",
+        "work": [
+          "integrate",
+          "procedure"
+        ],
+        "knowledge": [
+          "concept",
+          "procedure"
+        ],
+        "prompt": "선분 AB 는 원 O 의 지름이고 C 는 원 위의 점이다. ∠CAB = 43° 일 때 ∠ABC 는 몇 도인가요?",
+        "answer": {
+          "kind": "number",
+          "value": 47,
+          "unit": "°"
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 137
+            },
+            "feedback": "∠CAB 와 합해서 180° 가 되는 값입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 43
+            },
+            "feedback": "∠CAB 자신입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 86
+            },
+            "feedback": "호 CB 의 중심각입니다."
+          }
+        ],
+        "feedback": "∠ACB 는 지름에 대한 원주각이므로 직각입니다. 직각 삼각형에서 나머지 두 각의 합이 직각이므로 ∠ABC 는 직각에서 43° 를 뺀 47° 입니다."
+      }
+    ]
+  }
+}
