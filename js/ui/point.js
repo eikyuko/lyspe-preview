@@ -87,7 +87,7 @@ export function createPointer({ flow, mod, steps, stepEls, handles, reading, red
     }
     if (t.part) { // 그림 부품: 축은 이름 글자 아래 밑줄, 점 · 교점은 둥근 고리(끝은 고리의 가장자리)
       const r = handles.get(t.blockId)?.el.querySelector(t.part)?.getBoundingClientRect();
-      if (!r || !(r.width > 0)) return null;
+      if (!r || !(r.width > 0 || r.height > 0)) return null; // 세로선 하나뿐인 부품(평균 표시 등)은 너비가 0 이다 — 높이만 있어도 가리킨다(2026-12-01 stat-spread s9 · s10 화살표가 그어지지 않던 것)
       const x = (r.left + r.right) / 2;
       if (t.kind === 'box') return { cell: r, pad: BOX_PAD, x, top: r.top - BOX_PAD, bottom: r.bottom + BOX_PAD };
       if (t.kind === 'axis') return { rects: [r], x, top: r.top, bottom: r.bottom + 1 };
