@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210" fill="none" stroke="#2a2926" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<defs><marker id="cd-tangent-arrow" viewBox="0 0 18 18" refX="18" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L18 9 L0 18 Z" fill="#2a2926" stroke="none"/></marker></defs>
+<rect x="2" y="2" width="396" height="206" rx="16" fill="#f6f4ec" stroke="#8a867c" stroke-width="2"/>
+<path data-draw="1" d="M50 176 H350 M50 176 V20" stroke-width="2"/>
+<text x="372" y="184" text-anchor="middle" data-draw="2" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">x</text>
+<text x="30" y="28" text-anchor="middle" data-draw="3" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">y</text>
+<text x="30" y="202" text-anchor="middle" data-draw="4" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">O</text>
+<path data-draw="5" d="M150 137 V176 M50 137 H150" stroke="#8a867c" stroke-width="2" stroke-dasharray="5 6"/>
+<g data-part="curve"><path data-draw="6" d="M50 176 L55 174.7 L60 173.3 L65 171.8 L70 170.3 L75 168.7 L80 167 L85 165.3 L90 163.5 L95 161.7 L100 159.8 L105 157.8 L110 155.7 L115 153.6 L120 151.4 L125 149.2 L130 146.9 L135 144.5 L140 142.1 L145 139.6 L150 137 L155 134.4 L160 131.7 L165 128.9 L170 126.1 L175 123.2 L180 120.2 L185 117.2 L190 114.1 L195 111 L200 107.8 L205 104.5 L210 101.1 L215 97.7 L220 94.2 L225 90.7 L230 87.1 L235 83.4 L240 79.7 L245 75.9 L250 72 L255 68.1 L260 64.1 L265 60 L270 55.9 L275 51.7 L280 47.4 L285 43.1 L290 38.7" stroke="#8a867c" stroke-width="4"/></g>
+<g data-part="lone"><path data-draw="7" d="M135 146.8 L268 60.3" stroke="#2a2926" stroke-width="3"/><circle data-draw="8" cx="250" cy="72" r="6" fill="#2a2926" stroke="none"/></g>
+<g data-part="lhalf"><path data-draw="9" d="M135 145.8 L222 94.9" stroke="#b3412f" stroke-width="5" stroke-dasharray="12 8"/><circle data-draw="10" cx="200" cy="107.8" r="6" fill="#b3412f" stroke="none"/></g>
+<g data-part="tline"><path data-draw="11" d="M80 173.4 L175 124" stroke="#2a2926" stroke-width="7"/></g>
+<g data-part="pdot"><circle data-draw="12" cx="150" cy="137" r="8" fill="#2a2926" stroke="none"/></g>
+<text x="162" y="167" text-anchor="start" data-draw="13" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">P</text>
+<text x="236" y="60" text-anchor="end" data-draw="14" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">Q</text>
+<text x="64" y="48" text-anchor="start" data-draw="15" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">y = x² + 2x</text>
+<text x="290" y="108" text-anchor="start" data-draw="16" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">h = 1</text>
+<line data-draw="17" x1="288" y1="94" x2="260" y2="78" marker-end="url(#cd-tangent-arrow)" stroke-width="2"/>
+<text x="244" y="151.8" text-anchor="start" data-draw="18" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">h = 0.5</text>
+<line data-draw="19" x1="242" y1="137.8" x2="210" y2="113.8" marker-end="url(#cd-tangent-arrow)" stroke-width="2"/>
+<text x="70" y="80" text-anchor="start" data-draw="20" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">가까워지는</text>
+<text x="70" y="106" text-anchor="start" data-draw="21" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">직선</text>
+<line data-draw="22" x1="116" y1="114" x2="116" y2="144.6" marker-end="url(#cd-tangent-arrow)" stroke-width="2"/>
+</svg>

@@ -1,0 +1,1682 @@
+{
+  "id": "calc-derivative",
+  "version": "1.00",
+  "kind": "relate",
+  "order": 13,
+  "needs": [
+    "calc-continuity"
+  ],
+  "title": "미적분Ⅰ ③ 미분계수 — 평균변화율에서 h 가 0 에 가까워질 때의 극한값",
+  "centralQuestion": "곡선 위의 한 점에서 그래프가 얼마나 가파른지를, 평균변화율에서 어떻게 수 하나로 나타낼 수 있을까요?",
+  "prerequisites": [
+    "함숫값을 구하고 두 점 사이에서 y 의 변화량을 x 의 변화량으로 나눈 값을 구할 수 있다.",
+    "0/0 꼴의 식을 약분하여 극한값을 구할 수 있다."
+  ],
+  "ai": {
+    "scope": {
+      "in": "x = a 에서의 미분계수의 뜻(평균변화율 (f(a + h) − f(a))/h 에서 h → 0 일 때의 극한값, 있을 때), 식을 정리하여 h 를 약분한 뒤 h → 0 으로 구하기(이차함수), 그래프에서 점 (a, f(a)) 에서의 접선의 기울기",
+      "adjacent": [
+        "도함수",
+        "미분법 공식",
+        "미분가능성과 연속의 관계",
+        "좌미분계수와 우미분계수",
+        "미분계수가 없는 경우",
+        "삼차 이상의 함수의 미분계수",
+        "이 화면의 사용 방법"
+      ]
+    }
+  },
+  "names": [
+    "평균변화율",
+    "극한값",
+    "미분계수",
+    "접선"
+  ],
+  "figures": {
+    "secant": {
+      "kind": "image",
+      "src": "figures/secant.svg",
+      "alt": "f(x) = x² + 2x 의 그래프 위의 점 P(1, 3) 을 지나는 직선 둘. 검은 실선은 x 좌표가 2 인 점 Q 를 지나고(h = 1) 붉은 점선은 x 좌표가 1.5 인 점 Q 를 지난다(h = 0.5). 두 직선 모두 점 P 를 지나고 점 Q 가 P 에 가까울수록 직선이 덜 가파르다."
+    },
+    "tangent": {
+      "kind": "image",
+      "src": "figures/tangent.svg",
+      "alt": "f(x) = x² + 2x 의 그래프와 점 P(1, 3). 그래프 위의 점 Q 는 x 좌표가 1 + h 이다. 점 P 를 지나는 직선이 셋 있다. 검은 실선은 h = 1 일 때의 직선 PQ 이고 붉은 점선은 h = 0.5 일 때의 직선 PQ 이며 굵은 직선은 점 Q 가 P 에 한없이 가까워질 때 직선 PQ 가 가까워지는 직선이다. 굵은 직선은 그래프와 점 P 에서 닿는다."
+    },
+    "moved": {
+      "kind": "image",
+      "src": "figures/moved.svg",
+      "alt": "f(x) = x² + 2x 의 그래프. 점 P 를 x 좌표가 3 인 점 (3, 15) 로 옮기고 h = 2 로 하면 점 Q 는 (5, 35) 이다. 두 점 P 와 Q 를 지나는 직선이 그려져 있고 이 직선은 앞 그림의 점 P(1, 3) 에서 h = 1 일 때의 직선보다 가파르다."
+    },
+    "curve": {
+      "kind": "points",
+      "alt": "f(x) = x² + 2x 의 그래프. x 가 1 일 때 y 좌표는 3 이고 x 가 2 일 때 y 좌표는 8 이다. 두 점에 접선이 하나씩 그려져 있고 x 가 2 인 점의 접선이 x 가 1 인 점의 접선보다 가파르다. 그려진 구간 0 에서 2.5 까지에서는 오른쪽으로 갈수록 그래프가 올라간다.",
+      "x": {
+        "label": "x",
+        "min": 0,
+        "max": 3,
+        "step": 1
+      },
+      "y": {
+        "label": "f(x) (y 좌표)",
+        "min": 0,
+        "max": 12,
+        "step": 3
+      },
+      "series": [
+        {
+          "id": "f",
+          "label": "f(x) 의 두 점",
+          "points": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              8
+            ]
+          ],
+          "guide": "curve",
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              0.25,
+              0.5625
+            ],
+            [
+              0.5,
+              1.25
+            ],
+            [
+              0.75,
+              2.0625
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1.25,
+              4.0625
+            ],
+            [
+              1.5,
+              5.25
+            ],
+            [
+              1.75,
+              6.5625
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              2.25,
+              9.5625
+            ],
+            [
+              2.5,
+              11.25
+            ]
+          ]
+        },
+        {
+          "id": "ta",
+          "label": "x = 1 의 접선",
+          "points": [
+            [
+              0.5,
+              1
+            ]
+          ],
+          "guide": "curve",
+          "curve": [
+            [
+              0.5,
+              1
+            ],
+            [
+              2,
+              7
+            ]
+          ]
+        },
+        {
+          "id": "tb",
+          "label": "x = 2 의 접선",
+          "points": [
+            [
+              2.5,
+              11
+            ]
+          ],
+          "guide": "curve",
+          "curve": [
+            [
+              1,
+              2
+            ],
+            [
+              2.5,
+              11
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "sb",
+      "title": "변화의 비율 정리하기",
+      "focus": [
+        "retrieve",
+        "relate"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "sbt1",
+          "units": [
+            "x 가 a 에서 b 까지 변할 때 a ≠ b 이면 (f(b) − f(a))/(b − a) 를 평균변화율이라고 한다. 함숫값의 변화량을 x 의 변화량으로 나눈 값이다.",
+            "평균변화율은 그래프 위의 서로 다른 두 점 (a, f(a)), (b, f(b)) 를 지나는 직선의 기울기이다. 기울기가 양수이면 그 직선은 오른쪽으로 올라가고 음수이면 내려간다."
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 1,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "id": "sbc1",
+          "work": [
+            "retrieve"
+          ],
+          "knowledge": [
+            "concept"
+          ],
+          "prompt": "v(x) = x² − 3x 이다. x 가 1 에서 4 까지 변할 때 v 의 평균변화율은 얼마인가요?",
+          "answer": {
+            "kind": "number",
+            "value": 2
+          },
+          "misconceptions": [
+            {
+              "match": {
+                "kind": "number",
+                "value": 6
+              },
+              "feedback": "6 은 v(4) − v(1) 의 값이고 x 의 변화량 4 − 1 로 나누지 않았습니다. 평균변화율은 함숫값의 변화량을 x 의 변화량으로 나눈 값입니다."
+            },
+            {
+              "match": {
+                "kind": "number",
+                "value": -2
+              },
+              "feedback": "이 값은 분자와 분모를 빼는 차례가 서로 달랐거나 함숫값 v(1) 을 그대로 쓴 값입니다. 분자와 분모를 같은 차례로 빼어 평균변화율을 구합니다."
+            }
+          ],
+          "hints": [
+            "두 점 (1, v(1)) 과 (4, v(4)) 의 y 좌표를 먼저 구한다.",
+            "(v(4) − v(1))/(4 − 1) 을 셈한다."
+          ],
+          "solution": "v(1) = 1 − 3 = −2 이고 v(4) = 16 − 12 = 4 이다. 평균변화율은 (4 − (−2))/(4 − 1) = 6/3 = 2 이다."
+        },
+        {
+          "type": "text",
+          "id": "sbz",
+          "units": [
+            "평균변화율은 서로 다른 두 점을 지나는 직선의 기울기이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sb2",
+      "title": "극한값과 0/0 꼴 정리하기",
+      "focus": [
+        "retrieve",
+        "relate"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "sb2t1",
+          "units": [
+            "x 가 a 가 아닌 값으로 a 에 한없이 가까워지는 것을 x → a 로 쓴다. 함숫값이 가까워지는 수가 있으면 그 수를 극한값이라고 하고 lim(x → a) f(x) 로 쓴다.",
+            "극한값을 정할 때 x 가 a 인 곳의 값은 보지 않는다.",
+            "분모와 분자가 모두 0 이 되는 0/0 꼴은 약분할 수 있으면 약분하여 극한값을 구한다. x ≠ 8 일 때 (x² − 64)/(x − 8) = x + 8 이므로 x → 8 일 때 극한값은 16 이다."
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 2,
+              "sent": 1,
+              "role": "example"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "sb2z",
+          "units": [
+            "0/0 꼴은 약분할 수 있으면 약분한 식에서 극한값을 구한다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1",
+      "title": "먼저 예상해 보기",
+      "focus": [
+        "relate"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s1t1",
+          "units": [
+            "함수 f 는 f(x) = x² + 2x 이고 점 P 는 그래프 위의 점 (1, 3) 이다. f(1) = 1 + 2 = 3 이다.",
+            "점 Q 는 그래프 위의 점이고 x 좌표가 1 + h 이다. h 는 0 이 아니다. h 는 x 가 1 에서 변하는 양이다.",
+            "x 가 1 에서 1 + h 까지 변할 때의 평균변화율은 (f(1 + h) − f(1))/h 이다. 그 두 점을 지나는 직선의 기울기이다.",
+            "h 를 0 이 아닌 값으로 0 에 가까이 보내면 이 평균변화율은 어떻게 될까?"
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "example"
+            },
+            {
+              "unit": 1,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 2,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "predict",
+          "id": "s1p1",
+          "work": [
+            "relate"
+          ],
+          "knowledge": [
+            "concept"
+          ],
+          "optional": true,
+          "prompt": "h 를 0 에 가까이 줄일수록 평균변화율이 어떤 수에 가까워질지 짐작해 적어 본다. 까닭도 한 줄 적어 본다. 모르겠으면 비워 두고 계속해도 된다."
+        },
+        {
+          "type": "text",
+          "id": "s1z",
+          "units": [
+            "첫 물음은 h 를 줄일 때 평균변화율이 어떻게 되는지이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "h 를 줄여 가며 평균변화율 보기",
+      "focus": [
+        "attend",
+        "relate"
+      ],
+      "figureFirst": true,
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "s2f1",
+          "figure": "secant",
+          "alt": "f(x) = x² + 2x 의 그래프 위의 점 P(1, 3) 을 지나는 직선 둘. 검은 실선은 x 좌표가 2 인 점 Q 를 지나고(h = 1) 붉은 점선은 x 좌표가 1.5 인 점 Q 를 지난다(h = 0.5). 두 직선 모두 점 P 를 지나고 점 Q 가 P 에 가까울수록 직선이 덜 가파르다."
+        },
+        {
+          "type": "text",
+          "id": "s2t1",
+          "units": [
+            "h = 1 이면 Q 는 (2, 8) 이고 평균변화율은 5 이다.",
+            "h = 0.5 이면 Q 는 (1.5, 5.25) 이고 평균변화율은 4.5 이다.",
+            "h = 0.1 이면 평균변화율은 4.1 이다.",
+            "점 Q 가 점 P 에 가까워질수록 평균변화율은 줄어든다."
+          ],
+          "points": [
+            {
+              "unit": 0,
+              "word": "h = 1",
+              "to": {
+                "block": "s2f1",
+                "part": "lone"
+              }
+            },
+            {
+              "unit": 1,
+              "word": "h = 0.5",
+              "to": {
+                "block": "s2f1",
+                "part": "lhalf"
+              }
+            },
+            {
+              "unit": 3,
+              "word": "점 P",
+              "to": {
+                "block": "s2f1",
+                "part": "pdot"
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "s2z",
+          "units": [
+            "h 를 줄이면 평균변화율은 5 에서 4.5 와 4.1 로 줄어든다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2n",
+      "title": "h 를 더 줄이고 음수 쪽도 보기",
+      "focus": [
+        "relate"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s2nt1",
+          "units": [
+            "h = 0.01 이면 평균변화율은 4.01 이다.",
+            "h 가 0 에 가까워질수록 평균변화율은 4 에 가까워지는 것으로 보인다.",
+            "h 는 음수여도 된다. h = −0.1 이면 Q 의 x 좌표는 0.9 이고 점 P 의 왼쪽에 있다. f(0.9) = 2.61 이므로 평균변화율은 (2.61 − 3)/(−0.1) = 3.9 이다.",
+            "h = −0.01 이면 평균변화율은 3.99 이다.",
+            "h 가 양수 쪽에서 0 에 가까워질 때도 음수 쪽에서 0 에 가까워질 때도 이 f 에서는 평균변화율이 4 에 가까워진다."
+          ],
+          "densityMarks": [
+            {
+              "unit": 2,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "s2nz",
+          "units": [
+            "h 가 음수 쪽에서 0 에 가까워져도 평균변화율은 4 에 가까워진다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2a",
+      "title": "점의 자리를 바꾸어 구해 보기",
+      "focus": [
+        "relate",
+        "integrate"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s2at1",
+          "units": [
+            "x 가 a 에서 a + h 까지 변할 때의 평균변화율은 (f(a + h) − f(a))/h 이고 h 는 0 이 아니다. 앞에서는 a 가 1 이었다.",
+            "이번에는 점 P 를 x 좌표가 3 인 점 (3, 15) 로 옮겨 a 를 3 으로 놓는다. 점 Q 의 x 좌표는 3 + h 이다.",
+            "h 가 양수이면 점 Q 는 점 P 의 오른쪽에 있고 h 가 음수이면 왼쪽에 있다."
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 1,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "id": "s2c1",
+          "whatIf": true,
+          "work": [
+            "relate",
+            "integrate"
+          ],
+          "knowledge": [
+            "concept"
+          ],
+          "prompt": "f(x) = x² + 2x 이다. x 가 3 에서 3 + h 까지 변할 때의 평균변화율을 구한다. h = 2 이면 평균변화율은 얼마인가요?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "misconceptions": [
+            {
+              "match": {
+                "kind": "number",
+                "value": 20
+              },
+              "feedback": "20 은 f(5) − f(3) 의 값이고 h = 2 로 나누지 않았습니다. 평균변화율은 변화량을 h 로 나눈 값입니다."
+            },
+            {
+              "match": {
+                "kind": "number",
+                "value": -10
+              },
+              "feedback": "분자를 f(3) − f(5) 로 빼어 부호가 반대가 되었습니다. 분자는 나중 값에서 처음 값을 뺍니다."
+            },
+            {
+              "match": {
+                "kind": "number",
+                "value": 1
+              },
+              "feedback": "f(3 + h) 를 f(3) + h 로 놓았습니다. f(3 + h) 는 f 의 식에 x 대신 3 + h 를 넣은 값이어서 h = 2 이면 f(5) 입니다."
+            }
+          ],
+          "hints": [
+            "x 가 3 에서 5 까지 변하는 경우이다.",
+            "f(5) 와 f(3) 을 구해 (f(5) − f(3))/2 를 셈한다."
+          ],
+          "solution": "f(3) = 9 + 6 = 15 이고 f(5) = 25 + 10 = 35 이다. 평균변화율은 (35 − 15)/2 = 10 이다."
+        },
+        {
+          "type": "text",
+          "id": "s2az",
+          "units": [
+            "점의 자리를 바꾸어 평균변화율을 물었다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2b",
+      "title": "옮긴 점에서의 직선 PQ",
+      "focus": [
+        "attend",
+        "relate"
+      ],
+      "figureFirst": true,
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "s2bf1",
+          "figure": "moved",
+          "alt": "f(x) = x² + 2x 의 그래프. 점 P 를 x 좌표가 3 인 점 (3, 15) 로 옮기고 h = 2 로 하면 점 Q 는 (5, 35) 이다. 두 점 P 와 Q 를 지나는 직선이 그려져 있고 이 직선은 앞 그림의 점 P(1, 3) 에서 h = 1 일 때의 직선보다 가파르다."
+        },
+        {
+          "type": "text",
+          "id": "s2bt1",
+          "units": [
+            "그림은 점 P 를 (3, 15) 로 옮기고 h = 2 로 한 경우이다. 점 Q 는 (5, 35) 이다.",
+            "식은 그대로이고 a 와 h 에 넣는 수만 바뀌었다. 구한 평균변화율 10 은 앞의 h = 1 일 때의 5 보다 커서 직선 PQ 가 더 가파르다."
+          ],
+          "points": [
+            {
+              "unit": 0,
+              "word": "점 P",
+              "to": {
+                "block": "s2bf1",
+                "part": "pdot"
+              }
+            },
+            {
+              "unit": 0,
+              "word": "점 Q",
+              "to": {
+                "block": "s2bf1",
+                "part": "lone"
+              }
+            }
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 1,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "s2bz",
+          "units": [
+            "평균변화율은 a 와 h 에 수를 넣어 같은 식으로 구한다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "식을 정리하여 h 를 약분하기",
+      "focus": [
+        "relate",
+        "procedure"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s3t1",
+          "units": [
+            "f(1 + h) = (1 + h)² + 2(1 + h) = 3 + 4h + h² 이다. f 의 식에서 x 자리에 1 에 h 를 더한 수를 넣은 값이다.",
+            "그러므로 f(1 + h) − f(1) = 4h + h² 이다. 처음 점의 y 좌표 f(1) 을 뺀 것이다.",
+            "h ≠ 0 이므로 (4h + h²)/h 는 약분하여 4 + h 이다. 앞에서 (x² − 64)/(x − 8) 을 약분한 것과 같은 걸음이다.",
+            "h 가 0 에 가까워지면 4 + h 는 4 에 가까워지므로 극한값은 4 이다. 앞에서 h 를 줄여 가며 본 값이 4 에 가까워진 것과 맞는다."
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 1,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 2,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 3,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "id": "s3c1",
+          "explain": true,
+          "work": [
+            "relate",
+            "procedure"
+          ],
+          "knowledge": [
+            "concept"
+          ],
+          "prompt": "(f(1 + h) − f(1))/h 의 h → 0 일 때의 극한값을 구할 때 h 에 0 을 바로 넣지 않고 식을 먼저 정리하는 까닭으로 맞는 것은 어느 것인가요?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "ok",
+                "label": "h = 0 이면 분모가 0 이 되어 값이 없으므로, 정리한 식에서 가까워지는 수를 구하기 때문이다"
+              },
+              {
+                "id": "zero",
+                "label": "h = 0 이면 분모와 분자가 모두 0 이 되어 두 점이 겹치고 평균변화율도 0 이 되기 때문이다"
+              },
+              {
+                "id": "val",
+                "label": "h = 0 을 넣으면 f(1 + h) 가 f(1) 이 되어 극한값이 함숫값 f(1) 과 같아지기 때문이다"
+              },
+              {
+                "id": "skip",
+                "label": "식을 정리하면 h 가 식에서 사라져 평균변화율이 h 가 없는 식이 되기 때문이다"
+              }
+            ],
+            "value": "ok"
+          },
+          "misconceptions": [
+            {
+              "match": {
+                "kind": "choice",
+                "value": "zero"
+              },
+              "feedback": "h 에 0 을 넣으면 분자도 분모도 0 이어서 0/0 꼴이 되고 값이 없습니다. 평균변화율이 0 이 되는 것이 아닙니다."
+            },
+            {
+              "match": {
+                "kind": "choice",
+                "value": "val"
+              },
+              "feedback": "h 에 0 을 넣어도 f(1) 이 나오지 않고 0/0 꼴이 됩니다. 이 식에서 극한값은 h 에 0 을 넣은 값이 아닙니다."
+            },
+            {
+              "match": {
+                "kind": "choice",
+                "value": "skip"
+              },
+              "feedback": "약분한 4 + h 에도 h 가 남아 있습니다. h 는 0 이 아닌 값으로 0 에 가까워질 뿐 식에서 사라지지 않고, 약분은 h 가 0 이 아닌 값일 때 한 것입니다."
+            }
+          ],
+          "hints": [
+            "h → 0 에서 h 가 0 인지 0 이 아닌 값인지 생각한다.",
+            "h = 0 을 넣으면 분모가 어떻게 되는지 본다."
+          ],
+          "solution": "h → 0 에서 h 는 0 이 아닌 값으로 0 에 가까워진다. 그동안은 h 로 약분할 수 있어 평균변화율이 4 + h 로 정해지고, 이 식이 가까워지는 수가 극한값이다. h = 0 을 넣으면 분모가 0 이 되어 평균변화율이 없다."
+        },
+        {
+          "type": "text",
+          "id": "s3z",
+          "units": [
+            "평균변화율을 h 로 약분한 식에서 h → 0 의 극한값을 구한다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "평균변화율의 극한값",
+      "focus": [
+        "relate",
+        "procedure"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s4t1",
+          "units": [
+            "함수 y = f(x) 와 수 a 에 대하여 평균변화율 (f(a + h) − f(a))/h 에서 h → 0 일 때의 극한값이 있으면 그 값을 f 의 x = a 에서의 미분계수라고 한다. 미분계수는 기호로 f′(a) 라고 쓴다.",
+            "f′(a) = lim(h → 0) (f(a + h) − f(a))/h 이다. 극한값이 있을 때만 이 식을 쓴다. lim(h → 0) 은 h → 0 일 때의 극한값을 뜻한다.",
+            "앞의 f(x) = x² + 2x 는 이 f 의 한 예이다. a = 1 에서 평균변화율이 4 + h 이고 극한값이 4 이므로 f′(1) = 4 이다. h 를 줄여 가며 본 값들이 가까워진 수가 f′(1) 이다."
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 1,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 2,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "s4z",
+          "units": [
+            "한 점에서의 미분계수는 평균변화율의 극한값이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4a",
+      "title": "그래프에서 읽는 미분계수",
+      "focus": [
+        "attend",
+        "relate"
+      ],
+      "figureFirst": true,
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "s4af1",
+          "figure": "tangent",
+          "alt": "f(x) = x² + 2x 의 그래프와 점 P(1, 3). 그래프 위의 점 Q 는 x 좌표가 1 + h 이다. 점 P 를 지나는 직선이 셋 있다. 검은 실선은 h = 1 일 때의 직선 PQ 이고 붉은 점선은 h = 0.5 일 때의 직선 PQ 이며 굵은 직선은 점 Q 가 P 에 한없이 가까워질 때 직선 PQ 가 가까워지는 직선이다. 굵은 직선은 그래프와 점 P 에서 닿는다."
+        },
+        {
+          "type": "text",
+          "id": "s4at1",
+          "units": [
+            "Q 가 P 에 한없이 가까워질 때 직선 PQ 가 한 직선에 가까워지면 그 직선을 점 P 에서의 접선이라고 한다. 그림에서 h = 1 과 h = 0.5 의 직선 PQ 가 굵은 직선 쪽으로 다가간다."
+          ],
+          "points": [
+            {
+              "unit": 0,
+              "word": "접선",
+              "to": {
+                "block": "s4af1",
+                "part": "tline"
+              }
+            }
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "id": "s4ac1",
+          "work": [
+            "attend",
+            "relate"
+          ],
+          "knowledge": [
+            "concept"
+          ],
+          "prompt": "f 의 그래프 위의 점 (1, 3) 에서 f′(1) 과 같은 수는 다음 가운데 어느 것인가요?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "sec",
+                "label": "h = 1 일 때의 직선 PQ 의 기울기"
+              },
+              {
+                "id": "tan",
+                "label": "점 (1, 3) 에서의 접선의 기울기"
+              },
+              {
+                "id": "y",
+                "label": "점 (1, 3) 의 y 좌표"
+              },
+              {
+                "id": "x",
+                "label": "점 (1, 3) 의 x 좌표"
+              }
+            ],
+            "value": "tan"
+          },
+          "misconceptions": [
+            {
+              "match": {
+                "kind": "choice",
+                "value": "sec"
+              },
+              "feedback": "h = 1 일 때 직선 PQ 의 기울기는 평균변화율 5 입니다. f′(1) 은 h 가 0 에 가까워질 때의 극한값입니다."
+            },
+            {
+              "match": {
+                "kind": "choice",
+                "value": "y"
+              },
+              "feedback": "점 (1, 3) 의 y 좌표 3 은 함숫값 f(1) 입니다. f′(1) 은 평균변화율의 극한값입니다."
+            },
+            {
+              "match": {
+                "kind": "choice",
+                "value": "x"
+              },
+              "feedback": "점 (1, 3) 의 x 좌표 1 은 x 가 있는 자리를 말합니다. f′(1) 은 그 자리에서 구한 극한값입니다."
+            }
+          ],
+          "hints": [
+            "f′(1) 은 평균변화율의 극한값이다.",
+            "h = 1 은 극한값이 아니라 h 를 하나 정한 경우이다."
+          ],
+          "solution": "f′(1) 은 직선 PQ 의 기울기가 h → 0 일 때 가까워지는 수이고, 점 (1, 3) 에서의 접선의 기울기와 같다. h = 1 일 때의 기울기는 그 가까워지는 과정의 한 값이고 y 좌표와 x 좌표는 점의 자리이다."
+        },
+        {
+          "type": "text",
+          "id": "s4at2",
+          "units": [
+            "f′(1) 은 그 접선의 기울기와 같다. 직선 PQ 의 기울기가 가까워지는 수와 같다.",
+            "f′(a) 가 있으면 f′(a) 는 점 (a, f(a)) 에서의 접선의 기울기이다. 기울기가 양수이면 그래프는 그 점에서 오른쪽으로 올라가고 음수이면 내려간다."
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 1,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "s4az",
+          "units": [
+            "미분계수 f′(1) 은 점 (1, 3) 에서의 접선의 기울기이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "x = 2 에서 구해 보기",
+      "focus": [
+        "relate",
+        "integrate"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s5t1",
+          "units": [
+            "같은 함수 f 로 x 가 2 에서 2 + h 까지 변하는 평균변화율을 만든다. a 가 1 에서 2 로 바뀐 것이다.",
+            "미분계수는 h → 0 일 때의 극한값이다. f′(2) 를 구해 본다."
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 1,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "id": "s5c1",
+          "whatIf": true,
+          "work": [
+            "relate",
+            "integrate"
+          ],
+          "knowledge": [
+            "concept"
+          ],
+          "prompt": "f(x) = x² + 2x 이다. x = 2 에서의 미분계수 f′(2) 는 얼마인가요?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "misconceptions": [
+            {
+              "match": {
+                "kind": "number",
+                "value": 0
+              },
+              "feedback": "h 에 0 을 먼저 넣어 0/0 꼴이 되자 0 으로 적었습니다. 0/0 꼴은 값이 없고, 식을 정리하여 h → 0 일 때의 극한값을 구해야 합니다."
+            },
+            {
+              "match": {
+                "kind": "number",
+                "value": 8
+              },
+              "feedback": "8 은 함숫값 f(2) 입니다. 미분계수는 평균변화율의 극한값이고 f(2) 를 구하는 것이 아닙니다."
+            },
+            {
+              "match": {
+                "kind": "number",
+                "value": 7
+              },
+              "feedback": "7 은 h = 1 일 때의 평균변화율 f(3) − f(2) 입니다. 미분계수는 h → 0 일 때의 극한값입니다."
+            },
+            {
+              "match": {
+                "kind": "number",
+                "value": 4
+              },
+              "feedback": "4 는 x = 1 에서의 미분계수와 같은 값입니다. x = 1 의 값을 그대로 쓰거나 f(2 + h) 에서 2(2 + h) 를 빠뜨리면 이 값이 나옵니다. 이 문항은 x = 2 에서의 값이어서 f(2 + h) 를 모두 전개하여 다시 구해야 합니다."
+            }
+          ],
+          "hints": [
+            "f(2 + h) 는 f 의 식에 x 대신 2 + h 를 넣어 구한다.",
+            "(f(2 + h) − f(2))/h 를 h 로 약분하여 정리한다."
+          ],
+          "solution": "f(2) = 8 이고 f(2 + h) = (2 + h)² + 2(2 + h) = 8 + 6h + h² 이다. h ≠ 0 이므로 평균변화율은 (6h + h²)/h = 6 + h 이고 h → 0 일 때 극한값은 6 이다. f′(2) = 6 이다."
+        },
+        {
+          "type": "text",
+          "id": "s5z",
+          "units": [
+            "a 를 2 로 바꾸어 f′(2) 를 물었다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5a",
+      "title": "x = 2 에서의 미분계수",
+      "focus": [
+        "attend",
+        "relate"
+      ],
+      "figureFirst": true,
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "s5af1",
+          "figure": "curve",
+          "alt": "f(x) = x² + 2x 의 그래프. x 가 1 일 때 y 좌표는 3 이고 x 가 2 일 때 y 좌표는 8 이다. 두 점에 접선이 하나씩 그려져 있고 x 가 2 인 점의 접선이 x 가 1 인 점의 접선보다 가파르다. 그려진 구간 0 에서 2.5 까지에서는 오른쪽으로 갈수록 그래프가 올라간다."
+        },
+        {
+          "type": "text",
+          "id": "s5at1",
+          "units": [
+            "f(2 + h) = (2 + h)² + 2(2 + h) = 8 + 6h + h² 이므로 h ≠ 0 일 때 평균변화율은 6 + h 이고 f′(2) = 6 이다.",
+            "x = 1 인 점의 f′(1) 은 4 이다. x = 2 인 점의 f′(2) 는 6 이므로 그 점의 접선이 더 가파르다."
+          ],
+          "points": [
+            {
+              "unit": 1,
+              "word": "x = 1 인 점",
+              "to": {
+                "block": "s5af1",
+                "point": [
+                  "f",
+                  0
+                ]
+              }
+            },
+            {
+              "unit": 1,
+              "word": "x = 2 인 점",
+              "to": {
+                "block": "s5af1",
+                "point": [
+                  "f",
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "s5az",
+          "units": [
+            "f′(2) 는 6 이고 f′(1) 은 4 이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "조심할 것",
+      "focus": [
+        "procedure",
+        "discriminate"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s6t1",
+          "units": [
+            "평균변화율의 분모는 x 의 변화량 h 이다. x 가 a 에서 a + h 까지 변하므로 변화량은 (a + h) − a = h 이다.",
+            "f(a + h) 는 f 의 식에서 x 자리에 a 에 h 를 더한 수를 넣은 값이다. 앞의 f 에서 f(2 + 1) = f(3) = 15 이지만 f(2) + 1 = 9 이다.",
+            "평균변화율 (f(a + h) − f(a))/h 는 정리하기 전에 h 에 0 을 넣으면 0/0 꼴이 되어 값을 구할 수 없다. h ≠ 0 일 때 약분한 식에서 극한값을 구한다.",
+            "f′(a) 가 있을 때 f′(a) 는 함숫값 f(a) 가 아니라 평균변화율의 극한값이다. f(a) 는 점 (a, f(a)) 의 y 좌표이고 f′(a) 는 그 점에서의 접선의 기울기이다."
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 1,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 2,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 3,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "id": "s6c1",
+          "work": [
+            "procedure",
+            "discriminate"
+          ],
+          "knowledge": [
+            "concept"
+          ],
+          "prompt": "p(x) = x² − 4x 이다. 네 학생이 p′(3) 을 구했다. 바르게 구한 학생은 누구인가요?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "sub",
+                "label": "가: 평균변화율을 1 로 정리하여 극한값 1 을 p′(3) 이라고 했다"
+              },
+              {
+                "id": "den",
+                "label": "나: 평균변화율을 (2h + h²)/(3 + h) 로 정리하여 h → 0 일 때의 극한값 0 을 구하고 p′(3) 이라고 했다"
+              },
+              {
+                "id": "ok",
+                "label": "다: 평균변화율을 (2h + h²)/h = 2 + h 로 정리하여 h → 0 일 때의 극한값 2 를 p′(3) 이라고 했다"
+              },
+              {
+                "id": "val",
+                "label": "라: 평균변화율의 극한값을 구하지 않고 p(3) = −3 을 p′(3) 이라고 했다"
+              }
+            ],
+            "value": "ok"
+          },
+          "misconceptions": [
+            {
+              "match": {
+                "kind": "choice",
+                "value": "sub"
+              },
+              "feedback": "p(3 + h) 를 p(3) + h 로 놓으면 평균변화율이 늘 1 이 됩니다. p(3 + h) 는 p 의 식에 x 대신 3 + h 를 넣은 값이어서 −3 + 2h + h² 입니다."
+            },
+            {
+              "match": {
+                "kind": "choice",
+                "value": "den"
+              },
+              "feedback": "평균변화율의 분모는 3 + h 가 아니라 x 의 변화량 h 입니다. 분모를 3 + h 로 놓으면 h → 0 일 때 0 에 가까워지는 식이 되어 미분계수를 구한 것이 아닙니다."
+            },
+            {
+              "match": {
+                "kind": "choice",
+                "value": "val"
+              },
+              "feedback": "p(3) 은 함숫값이고 미분계수는 평균변화율의 극한값입니다. 둘은 구하는 것이 다릅니다."
+            }
+          ],
+          "hints": [
+            "p(3 + h) − p(3) 을 먼저 식으로 구한다.",
+            "그 식을 h 로 나눈 평균변화율에서 h → 0 일 때의 극한값을 본다."
+          ],
+          "solution": "p(3) = −3 이고 p(3 + h) = (3 + h)² − 4(3 + h) = −3 + 2h + h² 이다. h ≠ 0 이므로 평균변화율은 (2h + h²)/h = 2 + h 이고 h → 0 일 때 극한값은 2 이다. p′(3) = 2 이므로 다 학생이 바르다."
+        },
+        {
+          "type": "text",
+          "id": "s6z",
+          "units": [
+            "분모 · 대입한 값 · 함숫값을 하나씩 확인하여 미분계수를 구한다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "title": "처음 예상으로 돌아가기",
+      "focus": [
+        "monitor",
+        "integrate"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s7t1",
+          "units": [
+            "처음 물음은 h 를 줄일 때 평균변화율이 어떤 수에 가까워지는가였다.",
+            "그 수는 평균변화율의 극한값이고 x = 1 에서의 미분계수 f′(1) 이다.",
+            "이 모듈은 한 점에서의 미분계수만 다루고, 점마다의 미분계수를 식으로 나타내는 방법은 뒤에서 따로 다룬다."
+          ]
+        },
+        {
+          "type": "lookback",
+          "id": "s7r1",
+          "work": [
+            "monitor"
+          ],
+          "knowledge": [
+            "meta"
+          ],
+          "of": "s1p1",
+          "known": "f(x) = x² + 2x 에서 평균변화율은 h 를 0 에 가까이 줄일수록 어떤 한 수에 가까워진다. 그 수가 f′(1) 이고 그래프에서는 접선의 기울기이다.",
+          "prompt": "처음에 적은 예상과 견주어 본다. 예상과 같았는가 달랐는가? 달랐다면 무엇이 달랐는지 찾아본다.",
+          "promptEmpty": "예상을 비워 두었다면 지금은 h 를 줄일 때 평균변화율이 가까워지는 수를 어떻게 구하는지 적어 본다."
+        },
+        {
+          "type": "text",
+          "id": "s7z",
+          "units": [
+            "평균변화율의 극한값이 미분계수이고 접선의 기울기이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "title": "처음 보는 문항 ①",
+      "focus": [
+        "integrate",
+        "procedure"
+      ],
+      "blocks": [
+        {
+          "type": "transfer",
+          "id": "s8q1",
+          "fresh": true,
+          "unaided": true,
+          "work": [
+            "integrate",
+            "procedure"
+          ],
+          "knowledge": [
+            "concept",
+            "procedure"
+          ],
+          "prompt": "m(x) = −3x² + 5x + 7 이다. x = 3 에서의 미분계수를 구한다.",
+          "parts": [
+            {
+              "id": "p1",
+              "label": "m′(3) 의 값은 얼마인가요?",
+              "answer": {
+                "kind": "number",
+                "value": -13
+              },
+              "misconceptions": [
+                {
+                  "match": {
+                    "kind": "number",
+                    "value": 0
+                  },
+                  "feedback": "h 에 0 을 먼저 넣어 0/0 꼴이 되자 0 으로 적었습니다. 값이 없는 꼴이므로 식을 정리하여 극한값을 구해야 합니다."
+                },
+                {
+                  "match": {
+                    "kind": "number",
+                    "value": -5
+                  },
+                  "feedback": "−5 는 함숫값 m(3) 입니다. 미분계수는 평균변화율의 극한값입니다."
+                },
+                {
+                  "match": {
+                    "kind": "number",
+                    "value": -16
+                  },
+                  "feedback": "−16 은 h = 1 일 때의 평균변화율 m(4) − m(3) 입니다. 미분계수는 h → 0 일 때의 극한값입니다."
+                },
+                {
+                  "match": {
+                    "kind": "number",
+                    "value": 23
+                  },
+                  "feedback": "m(x) 의 −3x² 를 +3x² 로 읽었습니다. 이차항의 계수는 −3 이어서 m(3 + h) 에서 (3 + h)² 에 −3 을 곱해야 합니다."
+                },
+                {
+                  "match": {
+                    "kind": "number",
+                    "value": 5
+                  },
+                  "feedback": "5 는 (3 + h)² 을 9 + h² 으로 전개하는 등 이차항에서 h 의 항을 빠뜨려 일차항의 계수 5 만 남은 값입니다. (3 + h)² = 9 + 6h + h² 입니다."
+                }
+              ]
+            }
+          ],
+          "hints": [
+            "m(3 + h) 는 m 의 식에 x 대신 3 + h 를 넣어 구한다.",
+            "m(3 + h) − m(3) 에서 상수항이 어떻게 되는지 본 뒤 h 로 약분하여 정리한다."
+          ],
+          "solution": "m(3) = −27 + 15 + 7 = −5 이고 m(3 + h) = −3(3 + h)² + 5(3 + h) + 7 = −5 − 13h − 3h² 이다. h ≠ 0 이므로 평균변화율은 (−13h − 3h²)/h = −13 − 3h 이고 h → 0 일 때 극한값은 −13 이다. m′(3) = −13 이다."
+        },
+        {
+          "type": "text",
+          "id": "s8z",
+          "units": [
+            "이차항의 계수가 음수이고 상수항이 있는 함수에서도 같은 걸음으로 미분계수를 구했다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "title": "처음 보는 문항 ②",
+      "focus": [
+        "integrate",
+        "procedure",
+        "relate"
+      ],
+      "blocks": [
+        {
+          "type": "transfer",
+          "id": "s9q1",
+          "fresh": true,
+          "unaided": true,
+          "work": [
+            "integrate",
+            "procedure",
+            "relate"
+          ],
+          "knowledge": [
+            "concept",
+            "procedure"
+          ],
+          "prompt": "n(x) = x² + bx 이다. b 는 상수이고 x = 5 에서의 미분계수 n′(5) 가 19 이다.",
+          "parts": [
+            {
+              "id": "p1",
+              "label": "b 의 값은 얼마인가요?",
+              "answer": {
+                "kind": "number",
+                "value": 9
+              },
+              "misconceptions": [
+                {
+                  "match": {
+                    "kind": "number",
+                    "value": 19
+                  },
+                  "feedback": "19 는 문제에서 미분계수 n′(5) 로 준 값입니다. 이 값을 b 의 값으로 적었습니다."
+                },
+                {
+                  "match": {
+                    "kind": "number",
+                    "value": 14
+                  },
+                  "feedback": "n(5 + h) − n(5) 를 전개할 때 (5 + h)² − 25 에서 h 의 계수를 잘못 셈하여 b 를 구했습니다."
+                },
+                {
+                  "match": {
+                    "kind": "number",
+                    "value": 29
+                  },
+                  "feedback": "미분계수 n′(5) 와 b 사이의 관계를 거꾸로 두고 b 를 구했습니다. n′(5) 는 b 에 어떤 수를 더한 값입니다."
+                }
+              ]
+            }
+          ],
+          "hints": [
+            "n(5 + h) − n(5) 를 식으로 써서 h 로 약분한다.",
+            "약분한 식에서 h → 0 일 때의 극한값을 b 로 나타내고 그 값이 미분계수와 같다고 놓는다."
+          ],
+          "solution": "n(5 + h) − n(5) = (5 + h)² + b(5 + h) − 25 − 5b = (10 + b)h + h² 이다. h ≠ 0 이므로 평균변화율은 10 + b + h 이고 h → 0 일 때 극한값은 10 + b 이다. 이 값이 19 이므로 b = 9 이다."
+        },
+        {
+          "type": "text",
+          "id": "s9z",
+          "units": [
+            "미분계수가 주어지면 같은 걸음으로 b 를 구했다."
+          ]
+        }
+      ]
+    }
+  ],
+  "preCheck": {
+    "intro": "시작하기 전에 세 문항을 풉니다. 모르면 ‘모르겠다’를 누르면 됩니다. 답은 숫자를 적습니다.",
+    "items": [
+      {
+        "id": "pc1",
+        "work": [
+          "retrieve"
+        ],
+        "knowledge": [
+          "fact"
+        ],
+        "prompt": "w(x) = x² + 3x 이다. x 가 1 에서 4 까지 변할 때 w(x) 의 변화량을 x 의 변화량으로 나눈 값은 얼마인가요?",
+        "answer": {
+          "kind": "number",
+          "value": 8
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 24
+            },
+            "feedback": "이 값은 정답과 다릅니다. 본문에서 구하는 법을 봅니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": -8
+            },
+            "feedback": "이 값은 정답과 다릅니다. 본문에서 구하는 법을 봅니다."
+          }
+        ],
+        "solution": "값은 8 입니다."
+      },
+      {
+        "id": "pc2",
+        "work": [
+          "procedure"
+        ],
+        "knowledge": [
+          "procedure"
+        ],
+        "prompt": "x ≠ 12 일 때 u(x) = (x² − 144)/(x − 12) 이다. x 가 12 가 아닌 값으로 12 에 한없이 가까워질 때 u(x) 가 가까워지는 수는 얼마인가요?",
+        "answer": {
+          "kind": "number",
+          "value": 24
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 0
+            },
+            "feedback": "이 값은 정답과 다릅니다. 본문에서 구하는 법을 봅니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 12
+            },
+            "feedback": "이 값은 정답과 다릅니다. 본문에서 구하는 법을 봅니다."
+          }
+        ],
+        "solution": "값은 24 입니다."
+      },
+      {
+        "id": "pc3",
+        "work": [
+          "plan"
+        ],
+        "knowledge": [
+          "concept"
+        ],
+        "prompt": "z(x) = x² + x 이다. x 가 3 에서 3 + t 까지 변할 때 z 의 값의 변화량은 7t + t² 이다. 이 변화량을 t 로 나눈 값이 t 가 0 이 아닌 값으로 0 에 한없이 가까워질 때 가까워지는 수는 얼마인가요?",
+        "answer": {
+          "kind": "number",
+          "value": 7
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 1
+            },
+            "feedback": "이 값은 정답과 다릅니다. 본문에서 구하는 법을 봅니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 8
+            },
+            "feedback": "이 값은 정답과 다릅니다. 본문에서 구하는 법을 봅니다."
+          }
+        ],
+        "solution": "값은 7 입니다."
+      }
+    ]
+  },
+  "delayedCheck": {
+    "intro": "지난번에 한 연습을 잇는 문항 세 개를 풉니다. 도움 없이 한 번씩 답합니다.",
+    "afterDays": 7,
+    "items": [
+      {
+        "id": "dc1",
+        "work": [
+          "procedure"
+        ],
+        "knowledge": [
+          "procedure"
+        ],
+        "prompt": "g(x) = x² + 6x 이다. x = 3 에서의 미분계수 g′(3) 은 얼마인가요?",
+        "answer": {
+          "kind": "number",
+          "value": 12
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 0
+            },
+            "feedback": "h 에 0 을 먼저 넣어 0/0 꼴이 되자 0 으로 적었습니다. 값이 없는 꼴이므로 식을 정리하여 극한값을 구해야 합니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 27
+            },
+            "feedback": "27 은 함숫값 g(3) 입니다. 미분계수는 평균변화율의 극한값입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 3
+            },
+            "feedback": "3 은 x 가 있는 자리입니다. 미분계수는 g(3 + h) 로 평균변화율을 구하여 극한값을 셈한 수입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 6
+            },
+            "feedback": "6 은 (3 + h)² 을 9 + h² 으로 전개하는 등 이차항에서 h 의 항을 빠뜨려 일차항의 계수 6 만 남은 값입니다. (3 + h)² = 9 + 6h + h² 입니다."
+          }
+        ],
+        "solution": "g(3) = 27 이고 g(3 + h) = 27 + 12h + h² 입니다. h ≠ 0 일 때 평균변화율은 12 + h 이므로 g′(3) = 12 입니다."
+      },
+      {
+        "id": "dc2",
+        "work": [
+          "retrieve"
+        ],
+        "knowledge": [
+          "fact"
+        ],
+        "prompt": "y = x² − x 의 그래프 위의 점 (9, 72) 에서의 접선의 기울기는 얼마인가요?",
+        "answer": {
+          "kind": "number",
+          "value": 17
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 72
+            },
+            "feedback": "72 는 점 (9, 72) 의 y 좌표입니다. 접선의 기울기는 평균변화율의 극한값입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 0
+            },
+            "feedback": "h 에 0 을 먼저 넣어 0/0 꼴이 되자 0 으로 적었습니다. 식을 정리하여 극한값을 구해야 합니다."
+          }
+        ],
+        "solution": "y = x² − x 에서 x = 9 + h 일 때 y − 72 = (9 + h)² − (9 + h) − 72 = 17h + h² 입니다. h ≠ 0 일 때 평균변화율은 17 + h 이므로 접선의 기울기는 17 입니다."
+      },
+      {
+        "id": "dc3",
+        "work": [
+          "plan"
+        ],
+        "knowledge": [
+          "concept"
+        ],
+        "prompt": "q(x) = x² − 9x 이다. x = 8 에서의 미분계수 q′(8) 의 정의로 맞는 식은 어느 것인가요?",
+        "answer": {
+          "kind": "choice",
+          "options": [
+            {
+              "id": "ok",
+              "label": "lim(h → 0) (q(8 + h) − q(8))/h"
+            },
+            {
+              "id": "den",
+              "label": "lim(h → 0) (q(8 + h) − q(8))/(8 + h)"
+            },
+            {
+              "id": "nodiv",
+              "label": "lim(h → 0) (q(8 + h) − q(8))"
+            },
+            {
+              "id": "neg",
+              "label": "lim(h → 0) (q(8) − q(8 + h))/h"
+            }
+          ],
+          "value": "ok"
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "choice",
+              "value": "den"
+            },
+            "feedback": "평균변화율의 분모는 8 + h 가 아니라 x 의 변화량 h 입니다. 분모를 8 + h 로 놓으면 미분계수의 정의가 아닙니다."
+          },
+          {
+            "match": {
+              "kind": "choice",
+              "value": "nodiv"
+            },
+            "feedback": "변화량 q(8 + h) − q(8) 을 x 의 변화량 h 로 나누어야 평균변화율이 됩니다. 나누지 않으면 평균변화율의 극한값이 아닙니다."
+          },
+          {
+            "match": {
+              "kind": "choice",
+              "value": "neg"
+            },
+            "feedback": "분자를 q(8) − q(8 + h) 로 빼면 부호가 반대가 됩니다. 분자는 나중 값에서 처음 값을 빼고 분모 h 와 같은 차례로 맞춥니다."
+          }
+        ],
+        "solution": "미분계수 q′(8) 은 x 가 8 에서 8 + h 까지 변할 때의 평균변화율 (q(8 + h) − q(8))/h 에서 h → 0 일 때의 극한값입니다."
+      }
+    ]
+  },
+  "review": {
+    "minutes": 6,
+    "items": [
+      {
+        "id": "rv1",
+        "work": [
+          "retrieve"
+        ],
+        "knowledge": [
+          "fact"
+        ],
+        "prompt": "k(x) = x² + 5x 이다. x = −8 에서의 미분계수 k′(−8) 은 얼마인가요?",
+        "answer": {
+          "kind": "number",
+          "value": -11
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 0
+            },
+            "feedback": "h 에 0 을 먼저 넣어 0/0 꼴이 되자 0 으로 적었습니다. 식을 정리하여 극한값을 구해야 합니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 24
+            },
+            "feedback": "24 는 함숫값 k(−8) 입니다. 미분계수는 평균변화율의 극한값입니다."
+          }
+        ],
+        "feedback": "k(−8) = 24 이고 k(−8 + h) = 24 − 11h + h² 입니다. h ≠ 0 일 때 평균변화율은 −11 + h 이므로 k′(−8) = −11 입니다."
+      },
+      {
+        "id": "rv2",
+        "work": [
+          "procedure"
+        ],
+        "knowledge": [
+          "procedure"
+        ],
+        "prompt": "y = 3x² + x 의 그래프 위의 점 (5, 80) 에서의 접선의 기울기는 얼마인가요?",
+        "answer": {
+          "kind": "number",
+          "value": 31
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 80
+            },
+            "feedback": "80 은 점 (5, 80) 의 y 좌표입니다. 접선의 기울기는 평균변화율의 극한값입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 0
+            },
+            "feedback": "h 에 0 을 먼저 넣어 0/0 꼴이 되자 0 으로 적었습니다. 식을 정리하여 극한값을 구해야 합니다."
+          }
+        ],
+        "feedback": "x = 5 + h 일 때 y = 80 + 31h + 3h² 입니다. h ≠ 0 일 때 평균변화율은 31 + 3h 이므로 접선의 기울기는 31 입니다."
+      },
+      {
+        "id": "rv3",
+        "work": [
+          "procedure"
+        ],
+        "knowledge": [
+          "procedure"
+        ],
+        "prompt": "함수 r 에 대하여 x 가 4 에서 4 + h 까지 변할 때의 평균변화율이 18 + 7h 이다. r′(4) 는 얼마인가요?",
+        "answer": {
+          "kind": "number",
+          "value": 18
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 7
+            },
+            "feedback": "7 은 h 에 곱해진 수입니다. h 가 0 에 가까워지면 7h 가 0 에 가까워지므로 미분계수는 h 가 없는 부분입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 25
+            },
+            "feedback": "25 는 h = 1 일 때의 평균변화율입니다. 미분계수는 h → 0 일 때의 극한값입니다."
+          }
+        ],
+        "feedback": "h → 0 일 때 18 + 7h 의 극한값은 18 이므로 r′(4) = 18 입니다."
+      },
+      {
+        "id": "rv4",
+        "work": [
+          "plan"
+        ],
+        "knowledge": [
+          "concept"
+        ],
+        "prompt": "s(x) = x² − 12x 이다. x = 6 에서의 미분계수 s′(6) 은 얼마인가요?",
+        "answer": {
+          "kind": "number",
+          "value": 0
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": -36
+            },
+            "feedback": "−36 은 함숫값 s(6) 입니다. 미분계수는 평균변화율의 극한값입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 24
+            },
+            "feedback": "24 는 s(x) 의 −12x 를 +12x 로 읽었거나 −12(6 + h) 를 −72 + 12h 로 풀어 얻은 값입니다. 괄호 앞의 −12 는 6 과 h 에 모두 곱합니다."
+          }
+        ],
+        "feedback": "s(6) = −36 이고 s(6 + h) = −36 + h² 입니다. h ≠ 0 일 때 평균변화율은 h 이므로 s′(6) = 0 입니다. 접선이 수평인 점입니다."
+      }
+    ]
+  }
+}

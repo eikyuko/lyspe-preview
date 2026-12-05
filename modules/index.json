@@ -303,5 +303,16 @@
     "version": "1.00",
     "needs": [],
     "order": 13
+  },
+  {
+    "id": "calc-derivative",
+    "title": "미적분Ⅰ ③ 미분계수 — 평균변화율에서 h 가 0 에 가까워질 때의 극한값",
+    "kind": "relate",
+    "centralQuestion": "곡선 위의 한 점에서 그래프가 얼마나 가파른지를, 평균변화율에서 어떻게 수 하나로 나타낼 수 있을까요?",
+    "version": "1.00",
+    "needs": [
+      "calc-continuity"
+    ],
+    "order": 13
   }
 ]

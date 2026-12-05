@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 270" fill="none" stroke="#2a2926" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<defs><marker id="cd-moved-arrow" viewBox="0 0 18 18" refX="18" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L18 9 L0 18 Z" fill="#2a2926" stroke="none"/></marker></defs>
+<rect x="2" y="2" width="396" height="266" rx="16" fill="#f6f4ec" stroke="#8a867c" stroke-width="2"/>
+<path data-draw="1" d="M50 232 H362 M50 232 V24" stroke-width="2"/>
+<text x="384" y="240" text-anchor="middle" data-draw="2" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">x</text>
+<text x="30" y="32" text-anchor="middle" data-draw="3" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">y</text>
+<text x="30" y="258" text-anchor="middle" data-draw="4" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">O</text>
+<path data-draw="5" d="M206 154 V232 M310 50 V232 M50 154 H206" stroke="#8a867c" stroke-width="2" stroke-dasharray="5 6"/>
+<g data-part="curve"><path data-draw="6" d="M50 232 L55.9 230.8 L61.7 229.4 L67.6 227.9 L73.4 226.3 L79.3 224.5 L85.1 222.6 L91 220.6 L96.8 218.4 L102.7 216.1 L108.5 213.7 L114.4 211.2 L120.2 208.5 L126.1 205.7 L131.9 202.7 L137.8 199.6 L143.6 196.4 L149.5 193.1 L155.3 189.6 L161.2 186 L167 182.3 L172.9 178.4 L178.7 174.4 L184.5 170.3 L190.4 166 L196.3 161.6 L202.1 157.1 L208 152.4 L213.8 147.6 L219.7 142.7 L225.5 137.7 L231.4 132.5 L237.2 127.2 L243.1 121.7 L248.9 116.1 L254.8 110.4 L260.6 104.6 L266.5 98.6 L272.3 92.5 L278.1 86.3 L284 79.9 L289.9 73.4 L295.7 66.8 L301.6 60 L307.4 53.1 L313.3 46.1 L319.1 38.9 L325 31.6 L330.8 24.2" stroke="#8a867c" stroke-width="4"/></g>
+<g data-part="lone"><path data-draw="7" d="M185.2 174.8 L320.4 39.6" stroke="#2a2926" stroke-width="3"/><circle data-draw="8" cx="310" cy="50" r="7" fill="#2a2926" stroke="none"/></g>
+<g data-part="pdot"><circle data-draw="9" cx="206" cy="154" r="8" fill="#2a2926" stroke="none"/></g>
+<text x="220" y="186" text-anchor="start" data-draw="10" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">P</text>
+<text x="324" y="90" text-anchor="start" data-draw="11" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">Q</text>
+<text x="64" y="48" text-anchor="start" data-draw="12" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">y = x² + 2x</text>
+<text x="150" y="100" text-anchor="start" data-draw="13" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">h = 2</text>
+<line data-draw="14" x1="214" y1="88" x2="298" y2="54" marker-end="url(#cd-moved-arrow)" stroke-width="2"/>
+</svg>
