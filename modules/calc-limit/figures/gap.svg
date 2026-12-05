@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 270" fill="none" stroke="#2a2926" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<defs><marker id="cl-gap-arrow" viewBox="0 0 18 18" refX="18" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L18 9 L0 18 Z" fill="#2a2926" stroke="none"/></marker></defs>
+<rect x="2" y="2" width="396" height="266" rx="16" fill="#f6f4ec" stroke="#8a867c" stroke-width="2"/>
+<path data-draw="1" d="M40 225H372" stroke-width="2"/>
+<path data-draw="2" d="M60 225V18" stroke-width="2"/>
+<path data-draw="3" d="M150 45V225" stroke-width="2" stroke-dasharray="6 6"/>
+<path data-draw="4" d="M150 135H60" stroke-width="2" stroke-dasharray="6 6"/>
+<path data-draw="5" d="M150 45H60" stroke-width="2" stroke-dasharray="6 6"/>
+<g data-part="line"><path data-draw="6" d="M60 195L240 75" stroke-width="3"/><text x="252" y="82" text-anchor="start" data-draw="7" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">y = 2x + 1</text></g>
+<g><path data-draw="8" d="M150 218V232" stroke-width="2"/><text x="150" y="255" text-anchor="middle" data-draw="9" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">1</text></g>
+<path data-draw="10" d="M53 135H67" stroke-width="2"/>
+<text x="46" y="143" text-anchor="end" data-draw="11" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">3</text>
+<path data-draw="12" d="M53 45H67" stroke-width="2"/>
+<text x="46" y="53" text-anchor="end" data-draw="13" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">6</text>
+<g data-part="hole"><circle data-draw="14" cx="150" cy="135" r="10" fill="#f6f4ec" stroke="#2a2926" stroke-width="3"/></g>
+<g data-part="dot"><circle data-draw="15" cx="150" cy="45" r="10" fill="#2a2926" stroke="#2a2926" stroke-width="3"/></g>
+<text x="215" y="40" text-anchor="start" data-draw="16" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">g(1) = 6</text>
+<line data-draw="17" x1="208" y1="34" x2="163" y2="43" marker-end="url(#cl-gap-arrow)"/>
+<text x="215" y="160" text-anchor="start" data-draw="18" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">극한값 3</text>
+<line data-draw="19" x1="209" y1="150" x2="162" y2="141" marker-end="url(#cl-gap-arrow)"/>
+</svg>

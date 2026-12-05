@@ -244,7 +244,19 @@ function checkPointsDef(def, where, errors) {
     const w = `${where}.series[${i}]`;
     if (!isObj(s) || !isStr(s.id) || !ID_PATTERN.test(s.id) || ids.has(s.id) || !isStr(s.label)) { errors.push(`${w}: id(형식·중복)와 label 필요`); return; }
     ids.add(s.id);
-    if (s.guide !== undefined && s.guide !== 'line') errors.push(`${w}: guide 는 'line' 또는 생략`);
+    if (s.guide !== undefined && s.guide !== 'line' && s.guide !== 'curve') errors.push(`${w}: guide 는 'line'·'curve' 또는 생략`);
+    if (s.guide === 'curve') {
+      const c = s.curve;
+      if (nl) errors.push(`${w}: 수직선에는 guide 'curve' 를 쓰지 않는다`);
+      else if (!Array.isArray(c) || c.length < 2 || c.length > 120 || !c.every((pt) => Array.isArray(pt) && pt.length === 2 && pt.every(Number.isFinite))) errors.push(`${w}: guide 'curve' 에는 curve [[x, y], …] (2~120 점, 수 둘씩) 가 필요하다`);
+      else {
+        c.forEach((pt, k) => {
+          if (okX && (pt[0] < def.x.min || pt[0] > def.x.max)) errors.push(`${w}.curve[${k}]: x=${pt[0]} 가 가로축 범위(${def.x.min}~${def.x.max}) 밖이다`);
+          if (okY && (pt[1] < def.y.min || pt[1] > def.y.max)) errors.push(`${w}.curve[${k}]: y=${pt[1]} 가 세로축 범위(${def.y.min}~${def.y.max}) 밖이다`);
+          if (k > 0 && !(pt[0] > c[k - 1][0])) errors.push(`${w}.curve[${k}]: x 는 앞 점보다 커야 한다(엄격한 오름차순)`);
+        });
+      }
+    } else if (s.curve !== undefined) errors.push(`${w}: curve 는 guide 'curve' 일 때만 쓴다`);
     if (!Array.isArray(s.points) || s.points.length < 1 || s.points.length > 12) { errors.push(`${w}: points 는 1~12개`); return; }
     s.points.forEach((pt, k) => {
       const shapeOk = nl ? Array.isArray(pt) && (pt.length === 1 || pt.length === 2) && pt.every(Number.isFinite) : Array.isArray(pt) && pt.length === 2 && pt.every(Number.isFinite);

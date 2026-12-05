@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 270" fill="none" stroke="#2a2926" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<defs><marker id="cc-fix-arrow" viewBox="0 0 18 18" refX="18" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L18 9 L0 18 Z" fill="#2a2926" stroke="none"/></marker></defs>
+<rect x="2" y="2" width="396" height="266" rx="16" fill="#f6f4ec" stroke="#8a867c" stroke-width="2"/>
+<path data-draw="1" d="M40 215H372" stroke-width="2"/>
+<path data-draw="2" d="M60 215V20" stroke-width="2"/>
+<text x="380" y="203" text-anchor="end" data-draw="3" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">x</text>
+<text x="46" y="40" text-anchor="end" data-draw="4" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">y</text>
+<text x="46" y="241" text-anchor="end" data-draw="5" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">O</text>
+<path data-draw="6" d="M180 90V215" stroke-width="2" stroke-dasharray="6 6"/>
+<path data-draw="7" d="M180 90H60" stroke-width="2" stroke-dasharray="6 6"/>
+<g data-part="line"><path data-draw="8" d="M60 140L300 40" stroke-width="3"/><text x="250" y="112" text-anchor="start" data-draw="9" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">y = x + 3</text></g>
+<g><path data-draw="10" d="M180 208V222" stroke-width="2"/><text x="180" y="251" text-anchor="middle" data-draw="11" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">2</text></g>
+<path data-draw="12" d="M53 90H67" stroke-width="2"/>
+<text x="46" y="98" text-anchor="end" data-draw="13" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">5</text>
+<g data-part="dot"><circle data-draw="14" cx="180" cy="90" r="10" fill="#2a2926" stroke="#2a2926" stroke-width="3"/></g>
+<text x="232" y="172" text-anchor="start" data-draw="15" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">F(2) = 5</text>
+<line data-draw="16" x1="226" y1="158" x2="189" y2="102" marker-end="url(#cc-fix-arrow)"/>
+</svg>

@@ -1,0 +1,1871 @@
+{
+  "id": "calc-continuity",
+  "version": "1.00",
+  "kind": "relate",
+  "order": 12,
+  "needs": [
+    "calc-limit"
+  ],
+  "title": "미적분Ⅰ ② 함수의 연속 — 세 가지가 모두 맞을 때 x = a 에서 이어진다",
+  "centralQuestion": "함수가 x = a 에서 끊기지 않고 이어진다는 것을, 그래프를 보지 않고 어떤 세 가지로 가릴 수 있을까요?",
+  "prerequisites": [
+    "x → a 일 때 f(x) 의 극한값이 함숫값 f(a) 와 따로 정해진다는 것을 안다.",
+    "이차식을 인수분해하고 약분하여 0/0 꼴의 극한값을 구할 수 있다."
+  ],
+  "ai": {
+    "scope": {
+      "in": "x = a 에서 연속의 뜻(f(a) 가 있다 · 극한값이 있다 · 둘이 같다), 하나라도 맞지 않으면 불연속, 구멍을 메워 연속으로 만들기, 다항함수는 모든 x 에서 연속, 분수식 하나로 정한 함수는 분모가 0 이 아닌 곳에서 연속(증명 없음)",
+      "adjacent": [
+        "극한의 성질",
+        "좌극한과 우극한",
+        "극한값이 없는 경우",
+        "구간에서의 연속과 닫힌구간",
+        "연속함수의 성질(합 · 곱 · 몫)",
+        "최대 · 최소 정리",
+        "사잇값 정리",
+        "이 화면의 사용 방법"
+      ]
+    }
+  },
+  "names": [
+    "극한값",
+    "연속",
+    "불연속"
+  ],
+  "figures": {
+    "hole": {
+      "kind": "image",
+      "src": "figures/hole.svg",
+      "alt": "f(x) = (x² + x − 6)/(x − 2) 의 그래프. 직선 y = x + 3 위에 있고 x 가 2 인 곳의 점 (2, 5) 만 빈 원으로 그려져 있다. x 가 2 인 곳에는 f(2) 의 값이 없다."
+    },
+    "gap": {
+      "kind": "image",
+      "src": "figures/gap.svg",
+      "alt": "함수 g 의 그래프. x 가 3 이 아닌 곳에서 직선 y = 7 − x 위에 있다. 이 직선 위의 점 (3, 4) 는 빈 원이다. x 가 3 인 곳의 함숫값 g(3) = 1 은 (3, 1) 의 속이 찬 점으로 떨어져 있다."
+    },
+    "join": {
+      "kind": "points",
+      "alt": "함수 j 의 그래프. j 는 모든 실수 x 에서 j(x) = 2x − 1 로 정해진 함수이고 찍은 점은 그 가운데 다섯이다. x 가 1, 2, 3, 4, 5 일 때 y 좌표는 1, 3, 5, 7, 9 이다. 점들이 놓인 직선이 j 의 그래프이고 끊기지 않고 이어진다. x 가 4 일 때 y 좌표는 7 이다.",
+      "x": {
+        "label": "x",
+        "min": 0,
+        "max": 6,
+        "step": 1
+      },
+      "y": {
+        "label": "j(x) (y 좌표)",
+        "min": 0,
+        "max": 10,
+        "step": 2
+      },
+      "series": [
+        {
+          "id": "j",
+          "label": "j(x) = 2x − 1 의 점",
+          "points": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              9
+            ]
+          ],
+          "guide": "curve",
+          "curve": [
+            [
+              0.5,
+              0
+            ],
+            [
+              5.5,
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    "fix": {
+      "kind": "image",
+      "src": "figures/fix.svg",
+      "alt": "f 의 구멍을 메워 새로 정한 함수 F 의 그래프. 직선 y = x + 3 위의 점 (2, 5) 가 속이 찬 점이다. F(2) 를 5 로 정하면 직선이 끊기지 않는다."
+    }
+  },
+  "scenes": [
+    {
+      "id": "sb",
+      "title": "앞에서 본 극한값 떠올리기",
+      "focus": [
+        "retrieve",
+        "relate"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "sbt1",
+          "units": [
+            "x 가 a 가 아닌 값으로 a 에 한없이 가까워질 때 함숫값이 가까워지는 수를 극한값이라고 한다. 극한값을 정할 때 x 가 a 인 곳의 값은 보지 않는다.",
+            "x 가 1 이 아닐 때 h(x) = x + 8 이고 h 가 1 에서 갖는 값은 0 이다. 한 곳의 값만 식과 다르게 정한 함수이다.",
+            "이때 극한값은 9 이고 함숫값은 0 이어서 두 값이 다르다.",
+            "그래서 x → a 일 때 f(x) 의 극한값은 f(a) 와 따로 정해진다. 함숫값이 없어도 극한값은 있을 수 있다."
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 1,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 3,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "id": "sbc1",
+          "work": [
+            "retrieve"
+          ],
+          "knowledge": [
+            "concept"
+          ],
+          "prompt": "x ≠ 3 일 때 v(x) = 4x − 5 이고 v(3) = 2 이다. x → 3 일 때 v(x) 의 극한값은 얼마인가요?",
+          "answer": {
+            "kind": "number",
+            "value": 7
+          },
+          "misconceptions": [
+            {
+              "match": {
+                "kind": "number",
+                "value": 2
+              },
+              "feedback": "2 는 x = 3 에서 따로 정한 v(3) 의 값입니다. 극한값은 x 가 3 이 아닌 값에서 v(x) 가 가까워지는 수입니다."
+            },
+            {
+              "match": {
+                "kind": "number",
+                "value": 12
+              },
+              "feedback": "12 는 4x 에 x = 3 을 넣은 값이고 상수항 −5 를 빠뜨렸습니다. v(x) 는 4x − 5 입니다."
+            }
+          ],
+          "hints": [
+            "극한값은 x 가 3 이 아닌 값일 때의 v(x) 만 본다.",
+            "x 가 3 이 아닐 때 v(x) 는 4x − 5 이다."
+          ],
+          "solution": "x 가 3 이 아닌 값이면 v(x) = 4x − 5 이다. x 가 3 에 가까워지면 4x − 5 는 4 × 3 − 5 = 7 에 가까워진다. 극한값은 7 이다."
+        },
+        {
+          "type": "text",
+          "id": "sbz",
+          "units": [
+            "극한값은 함숫값과 따로 정해진다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1",
+      "title": "먼저 예상해 보기",
+      "focus": [
+        "relate"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s1t1",
+          "units": [
+            "함수 f 는 분수식 (x² + x − 6)/(x − 2) 로 정한다. 분자는 이차식이고 분모는 일차식이다.",
+            "x 가 2 근처일 때 f 의 그래프는 이어진 한 줄일까 끊긴 모양일까?"
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "predict",
+          "id": "s1p1",
+          "work": [
+            "relate"
+          ],
+          "knowledge": [
+            "concept"
+          ],
+          "optional": true,
+          "prompt": "x 가 2 인 곳에서 f 의 그래프가 끊기지 않고 이어질지 끊길지 짐작해 적어 본다. 까닭도 한 줄 적어 본다. 모르겠으면 비워 두고 계속해도 된다."
+        },
+        {
+          "type": "text",
+          "id": "s1z",
+          "units": [
+            "첫 물음은 f 의 그래프가 x 가 2 인 곳에서 이어지는지이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "분모가 0 이면 값이 없다",
+      "focus": [
+        "retrieve",
+        "procedure"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s2t1",
+          "units": [
+            "분모 x − 2 는 x 가 2 일 때 0 이다. 분모가 0 이면 나눗셈을 할 수 없다.",
+            "그러므로 f(2) 의 값은 없다."
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "s2z",
+          "units": [
+            "x 가 2 인 곳에서 f 의 값은 없다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2a",
+      "title": "약분하여 극한값 구하기",
+      "focus": [
+        "retrieve",
+        "procedure"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s2at1",
+          "units": [
+            "분자 x² + x − 6 은 곱이 −6 이고 합이 1 인 두 수 −2 와 3 으로 인수분해한다. 두 일차식의 곱으로 바꿀 수 있다.",
+            "인수분해하면 (x − 2)(x + 3) 이 된다. 분모의 인수와 같은 인수가 들어 있다.",
+            "x 가 2 가 아닐 때 약분하면 f(x) = x + 3 이다. 분모와 분자의 같은 인수를 지운 것이다.",
+            "x → 2 일 때 극한값은 2 + 3 으로 5 이다. 약분한 식에 2 를 넣은 값이다."
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 1,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 2,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 3,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "s2az",
+          "units": [
+            "f 의 값은 없지만 x 가 2 에 가까워질 때 극한값은 5 이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "구멍이 있는 그래프",
+      "focus": [
+        "attend",
+        "relate"
+      ],
+      "figureFirst": true,
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "s3f1",
+          "figure": "hole",
+          "alt": "f(x) = (x² + x − 6)/(x − 2) 의 그래프. 직선 y = x + 3 위에 있고 x 가 2 인 곳의 점 (2, 5) 만 빈 원으로 그려져 있다. x 가 2 인 곳에는 f(2) 의 값이 없다."
+        },
+        {
+          "type": "text",
+          "id": "s3t1",
+          "units": [
+            "f 의 그래프는 직선 y = x + 3 에서 점 (2, 5) 만 뺀 모양이다. 직선의 한 곳만 비어 있는 모양이다.",
+            "x 가 2 인 곳에는 f(2) 가 없으므로 점이 없고 빈 원으로 나타낸다."
+          ],
+          "points": [
+            {
+              "unit": 0,
+              "word": "직선 y = x + 3",
+              "to": {
+                "block": "s3f1",
+                "part": "line"
+              }
+            },
+            {
+              "unit": 1,
+              "word": "빈 원",
+              "to": {
+                "block": "s3f1",
+                "part": "hole"
+              }
+            }
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "s3z",
+          "units": [
+            "그래프의 높이 5 인 곳에 빈 원이 있어 한 점이 비어 있다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "값이 따로 떨어진 그래프",
+      "focus": [
+        "attend",
+        "relate"
+      ],
+      "figureFirst": true,
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "s4f1",
+          "figure": "gap",
+          "alt": "함수 g 의 그래프. x 가 3 이 아닌 곳에서 직선 y = 7 − x 위에 있다. 이 직선 위의 점 (3, 4) 는 빈 원이다. x 가 3 인 곳의 함숫값 g(3) = 1 은 (3, 1) 의 속이 찬 점으로 떨어져 있다."
+        },
+        {
+          "type": "text",
+          "id": "s4t1",
+          "units": [
+            "함수 g 는 x 가 3 이 아닐 때 g(x) = 7 − x 이고 3 에서의 값은 1 이다. 3 에서만 값을 따로 정한 함수이다.",
+            "x 가 3 이 아닌 곳에서 g 의 그래프는 직선 y = 7 − x 위에 있다. 그 점들은 한 직선 위에 놓인다."
+          ],
+          "points": [
+            {
+              "unit": 1,
+              "word": "직선 y = 7 − x",
+              "to": {
+                "block": "s4f1",
+                "part": "line"
+              }
+            }
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 1,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "s4z",
+          "units": [
+            "g 의 그래프는 3 이 아닌 곳에서 한 직선 위에 있다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4a",
+      "title": "극한값과 따로 있는 함숫값",
+      "focus": [
+        "attend",
+        "relate"
+      ],
+      "figureFirst": true,
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "s4af1",
+          "figure": "gap",
+          "alt": "함수 g 의 그래프. x 가 3 이 아닌 곳에서 직선 y = 7 − x 위에 있다. 이 직선 위의 점 (3, 4) 는 빈 원이다. x 가 3 인 곳의 함숫값 g(3) = 1 은 (3, 1) 의 속이 찬 점으로 떨어져 있다."
+        },
+        {
+          "type": "text",
+          "id": "s4at1",
+          "units": [
+            "x → 3 일 때 g(x) 의 극한값은 4 이다. 직선 위의 높이이다.",
+            "함숫값 g(3) 은 1 이다. 그 점은 직선에서 떨어진 아래쪽에 있다."
+          ],
+          "points": [
+            {
+              "unit": 0,
+              "word": "극한값",
+              "to": {
+                "block": "s4af1",
+                "part": "ylim"
+              }
+            },
+            {
+              "unit": 1,
+              "word": "g(3)",
+              "to": {
+                "block": "s4af1",
+                "part": "dot"
+              }
+            }
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 1,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "s4az",
+          "units": [
+            "극한값 4 와 함숫값 1 은 서로 다른 수이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "끊기지 않고 이어진 그래프",
+      "focus": [
+        "attend",
+        "relate"
+      ],
+      "figureFirst": true,
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "s5f1",
+          "figure": "join",
+          "alt": "함수 j 의 그래프. j 는 모든 실수 x 에서 j(x) = 2x − 1 로 정해진 함수이고 찍은 점은 그 가운데 다섯이다. x 가 1, 2, 3, 4, 5 일 때 y 좌표는 1, 3, 5, 7, 9 이다. 점들이 놓인 직선이 j 의 그래프이고 끊기지 않고 이어진다. x 가 4 일 때 y 좌표는 7 이다."
+        },
+        {
+          "type": "text",
+          "id": "s5t1",
+          "units": [
+            "함수 j 는 모든 실수 x 에서 2x − 1 이다. 점 다섯은 j 의 그래프인 직선 위에 있다.",
+            "j(4) 는 7 이고 x → 4 일 때 j(x) 의 극한값도 7 이다."
+          ],
+          "points": [
+            {
+              "unit": 1,
+              "word": "j(4)",
+              "to": {
+                "block": "s5f1",
+                "point": [
+                  "j",
+                  3
+                ]
+              }
+            }
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "s5z",
+          "units": [
+            "그래프는 x 가 4 인 곳에서 이어져 있다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "연속의 뜻",
+      "focus": [
+        "relate",
+        "attend"
+      ],
+      "figureFirst": true,
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "s6f1",
+          "figure": "join",
+          "alt": "함수 j 의 그래프. j 는 모든 실수 x 에서 j(x) = 2x − 1 로 정해진 함수이고 찍은 점은 그 가운데 다섯이다. x 가 1, 2, 3, 4, 5 일 때 y 좌표는 1, 3, 5, 7, 9 이다. 점들이 놓인 직선이 j 의 그래프이고 끊기지 않고 이어진다. x 가 4 일 때 y 좌표는 7 이다."
+        },
+        {
+          "type": "text",
+          "id": "s6t1",
+          "units": [
+            "① f(a) 가 있고(정의되어 있고) ② x → a 일 때 f(x) 의 극한값이 있고(존재하고) ③ 그 값이 f(a) 와 같으면 f(x) 는 x = a 에서 연속이라고 한다. 그 점에서 그래프가 이어진다는 뜻이다."
+          ],
+          "points": [
+            {
+              "unit": 0,
+              "word": "연속",
+              "to": {
+                "block": "s6f1",
+                "point": [
+                  "j",
+                  3
+                ]
+              }
+            }
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "s6z",
+          "units": [
+            "j 는 x 가 4 일 때 ① ② ③ 이 모두 맞아 연속이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6a",
+      "title": "하나라도 맞지 않으면",
+      "focus": [
+        "relate",
+        "attend"
+      ],
+      "figureFirst": true,
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "s6af1",
+          "figure": "gap",
+          "alt": "함수 g 의 그래프. x 가 3 이 아닌 곳에서 직선 y = 7 − x 위에 있다. 이 직선 위의 점 (3, 4) 는 빈 원이다. x 가 3 인 곳의 함숫값 g(3) = 1 은 (3, 1) 의 속이 찬 점으로 떨어져 있다."
+        },
+        {
+          "type": "text",
+          "id": "s6at1",
+          "units": [
+            "g 는 x 가 3 일 때 함숫값이 1 이고 극한값이 4 이어서 두 값이 다르다.",
+            "세 가지 가운데 하나라도 맞지 않으면 그 점에서 불연속이라고 한다. 하나라도 틀리면 이어진 그래프가 되지 못한다."
+          ],
+          "points": [
+            {
+              "unit": 0,
+              "word": "함숫값",
+              "to": {
+                "block": "s6af1",
+                "part": "dot"
+              }
+            },
+            {
+              "unit": 1,
+              "word": "불연속",
+              "to": {
+                "block": "s6af1",
+                "part": "xthree"
+              }
+            }
+          ],
+          "densityMarks": [
+            {
+              "unit": 1,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "s6az",
+          "units": [
+            "g 는 x 가 3 일 때 ③ 이 맞지 않아 그 점에서 불연속이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6b",
+      "title": "구멍과 ③ 의 기호",
+      "focus": [
+        "relate",
+        "procedure"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s6bt1",
+          "units": [
+            "② 가 맞지 않는 경우는 이 모듈에서 다루지 않는다.",
+            "f 는 x 가 2 일 때 ① 이 맞지 않으므로 ③ 도 따질 수 없고 그 점에서 불연속이다.",
+            "③ 은 기호로 lim(x → a) f(x) = f(a) 라고 쓴다. 극한값이 함숫값과 같다는 뜻이다."
+          ],
+          "densityMarks": [
+            {
+              "unit": 2,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "s6bz",
+          "units": [
+            "f 는 x 가 2 일 때 ① 이 맞지 않아 그 점에서 불연속이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "title": "함숫값을 정해 보기",
+      "focus": [
+        "relate",
+        "integrate"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s7t1",
+          "units": [
+            "함수 u 는 x ≠ 4 일 때 분자가 x² − 2x − 8 인 분수식이다. 분자는 x 에 대한 이차식이다.",
+            "분모는 x − 4 이다. 분모는 x 에 대한 일차식이다.",
+            "x 가 4 인 곳에서의 값 u(4) 는 수 k 로 정한다.",
+            "k 를 어떤 수로 정하느냐에 따라 u 가 x 가 4 인 곳에서 연속인지가 달라진다."
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 1,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "id": "s7c1",
+          "whatIf": true,
+          "work": [
+            "relate",
+            "integrate"
+          ],
+          "knowledge": [
+            "concept"
+          ],
+          "prompt": "함수 u 는 x ≠ 4 일 때 u(x) = (x² − 2x − 8)/(x − 4) 이고 u(4) = k 이다. u 가 x = 4 에서 연속이 되도록 하는 k 의 값은 얼마인가요?",
+          "answer": {
+            "kind": "number",
+            "value": 6
+          },
+          "misconceptions": [
+            {
+              "match": {
+                "kind": "number",
+                "value": 0
+              },
+              "feedback": "x = 4 를 그대로 넣어 0/0 꼴에서 0 으로 적었습니다. 0/0 꼴은 값이 없고, k 는 극한값과 같아야 합니다."
+            },
+            {
+              "match": {
+                "kind": "number",
+                "value": 4
+              },
+              "feedback": "4 는 x 가 가까워지는 수입니다. k 는 u(x) 가 가까워지는 수인 극한값과 같아야 합니다."
+            },
+            {
+              "match": {
+                "kind": "number",
+                "value": 2
+              },
+              "feedback": "인수의 부호를 반대로 읽었습니다. 분자 x² − 2x − 8 은 (x − 4)(x + 2) 이고 남는 인수는 x + 2 입니다."
+            }
+          ],
+          "hints": [
+            "연속이 되려면 극한값이 있고 그 극한값이 u(4) 와 같아야 한다.",
+            "분자를 인수분해하여 x ≠ 4 에서 약분한 식을 쓴다."
+          ],
+          "solution": "x ≠ 4 이면 분자 x² − 2x − 8 은 (x − 4)(x + 2) 이므로 u(x) = x + 2 이다. x → 4 일 때 극한값은 4 + 2 = 6 이다. 연속이 되려면 u(4) = k 가 극한값과 같아야 하므로 k = 6 이다."
+        },
+        {
+          "type": "text",
+          "id": "s7z",
+          "units": [
+            "u(4) 를 어떤 수로 정하는지에 따라 연속인지가 달라진다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7a",
+      "title": "구멍을 메워 연속으로 만들기",
+      "focus": [
+        "relate",
+        "procedure"
+      ],
+      "figureFirst": true,
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "s7af1",
+          "figure": "fix",
+          "alt": "f 의 구멍을 메워 새로 정한 함수 F 의 그래프. 직선 y = x + 3 위의 점 (2, 5) 가 속이 찬 점이다. F(2) 를 5 로 정하면 직선이 끊기지 않는다."
+        },
+        {
+          "type": "text",
+          "id": "s7at1",
+          "units": [
+            "f 의 구멍에 극한값 5 를 넣어 새 함수 F 를 만들면 F(2) 는 5 이고 구멍이 메워진다.",
+            "극한값이 있으면 그 점의 함숫값을 극한값으로 정하여 연속으로 만들 수 있다. 구멍이 있는 자리에 그 높이로 점을 찍는 것이다."
+          ],
+          "points": [
+            {
+              "unit": 1,
+              "word": "극한값으로 정하여",
+              "to": {
+                "block": "s7af1",
+                "part": "dot"
+              }
+            }
+          ],
+          "densityMarks": [
+            {
+              "unit": 1,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "s7az",
+          "units": [
+            "구멍은 함숫값을 극한값으로 정하면 메워진다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7b",
+      "title": "메운 뒤의 세 가지",
+      "focus": [
+        "relate",
+        "procedure"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s7bt1",
+          "units": [
+            "그러면 F 는 x 가 2 일 때 ① ② ③ 이 모두 맞아 연속이다.",
+            "u 는 u(4) 를 극한값 6 으로 정하므로 k 는 6 이다."
+          ]
+        },
+        {
+          "type": "text",
+          "id": "s7bz",
+          "units": [
+            "빈 값을 극한값으로 정하면 그 점에서 연속이 된다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "title": "거듭제곱을 더한 식으로 정한 함수",
+      "focus": [
+        "relate",
+        "procedure"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s8t1",
+          "units": [
+            "x 의 거듭제곱(0 제곱, 1 제곱, 2 제곱, …)에 수를 곱해 더한 식 하나로 정한 함수를 다항함수라고 한다. 일차함수와 이차함수도 다항함수이다.",
+            "앞의 j 는 다항함수이고 x = 4 에서 함숫값과 극한값이 모두 7 이어서 연속이었다.",
+            "다항함수는 모든 실수 x 에서 연속이다(까닭인 극한의 성질은 뒤에서 따로 다룬다). 식 하나로 정한 다항함수는 어느 곳에서도 끊기지 않는다.",
+            "그래서 다항함수의 극한값을 넣은 값으로 구할 수 있었다. 연속이면 극한값이 함숫값과 같기 때문이다."
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 2,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 3,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "id": "s8c1",
+          "work": [
+            "procedure",
+            "relate"
+          ],
+          "knowledge": [
+            "procedure"
+          ],
+          "prompt": "p(x) = x² − 3x 는 다항함수이므로 x = 5 에서 연속이다. x → 5 일 때 p(x) 의 극한값은 얼마인가요?",
+          "answer": {
+            "kind": "number",
+            "value": 10
+          },
+          "misconceptions": [
+            {
+              "match": {
+                "kind": "number",
+                "value": 5
+              },
+              "feedback": "5 는 x 가 가까워지는 수입니다. 극한값은 p(x) 가 가까워지는 수입니다."
+            },
+            {
+              "match": {
+                "kind": "number",
+                "value": 40
+              },
+              "feedback": "x² + 3x 로 셈했습니다. x² − 3x 에서 3x 는 빼는 수입니다."
+            }
+          ],
+          "hints": [
+            "연속이면 극한값이 함숫값 p(5) 와 같다.",
+            "p(x) 에 x = 5 를 넣는다."
+          ],
+          "solution": "p 는 x = 5 에서 연속이므로 극한값은 함숫값 p(5) 와 같다. p(5) = 25 − 15 = 10 이므로 극한값은 10 이다."
+        },
+        {
+          "type": "text",
+          "id": "s8z",
+          "units": [
+            "연속이면 극한값은 그 점의 함숫값과 같다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "title": "x 가 가까워지는 수를 바꾸면",
+      "focus": [
+        "relate",
+        "integrate"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s9t1",
+          "units": [
+            "앞의 f 는 x = 2 에서 연속이 아니었다. 그 점에서는 함숫값이 없었다.",
+            "f 에서 x 가 가까워지는 수를 2 에서 5 로 바꾼다."
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "id": "s9c1",
+          "whatIf": true,
+          "work": [
+            "relate",
+            "integrate"
+          ],
+          "knowledge": [
+            "concept"
+          ],
+          "prompt": "x → 5 일 때 f(x) = (x² + x − 6)/(x − 2) 의 극한값은 얼마인가요?",
+          "answer": {
+            "kind": "number",
+            "value": 8
+          },
+          "misconceptions": [
+            {
+              "match": {
+                "kind": "number",
+                "value": 5
+              },
+              "feedback": "5 는 x 가 가까워지는 수입니다. 극한값은 f(x) 가 가까워지는 수입니다."
+            },
+            {
+              "match": {
+                "kind": "number",
+                "value": 3
+              },
+              "feedback": "x + 3 의 상수항 3 만 적었습니다. 약분한 식 x + 3 에 x = 5 를 넣어야 합니다."
+            }
+          ],
+          "hints": [
+            "x 가 5 에 가까우면 분모 x − 2 는 0 이 아니다.",
+            "x 가 2 가 아닐 때 f(x) 는 x + 3 이다."
+          ],
+          "solution": "x 가 2 가 아닌 값이면 f(x) = x + 3 이다. x → 5 일 때 극한값은 5 + 3 = 8 이다."
+        },
+        {
+          "type": "text",
+          "id": "s9z",
+          "units": [
+            "x 가 가까워지는 수가 바뀌면 극한값도 달라질 수 있다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9a",
+      "title": "분수식도 곳에 따라 연속",
+      "focus": [
+        "relate",
+        "integrate"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s9at1",
+          "units": [
+            "x 가 5 일 때 분자는 24 이고 분모는 3 이므로 f(5) 는 8 이다. 분모가 0 이 아니어서 값이 나온다.",
+            "x → 5 일 때 극한값도 8 이어서 함숫값과 같다.",
+            "그러므로 f 는 x = 5 에서 세 가지가 모두 맞아 연속이다.",
+            "한 점의 값을 따로 정하지 않고 분수식 하나로 정한 함수는 분모가 0 이 아닌 x 에서 연속이다. 이 사실은 증명하지 않고 쓴다. 그런 함수가 곳곳에서 끊기는 것은 아니다."
+          ],
+          "densityMarks": [
+            {
+              "unit": 0,
+              "sent": 1,
+              "role": "restate"
+            },
+            {
+              "unit": 3,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "id": "s9ac1",
+          "explain": true,
+          "work": [
+            "relate",
+            "integrate"
+          ],
+          "knowledge": [
+            "concept"
+          ],
+          "prompt": "f 는 x = 2 에서 연속이 아니지만 x = −1 에서는 연속이다. x = −1 에서 연속인 까닭으로 맞는 것은 어느 것인가요?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "val",
+                "label": "x = −1 에서 f(−1) = 2 가 있기 때문이다"
+              },
+              {
+                "id": "ok",
+                "label": "x = −1 에서 f(−1) = 2 이고 극한값도 2 이어서 둘이 같기 때문이다"
+              },
+              {
+                "id": "lim",
+                "label": "x → −1 일 때 극한값 2 가 있기 때문이다"
+              },
+              {
+                "id": "chance",
+                "label": "분수식으로 정한 함수는 본래 연속이 아닌데 x = −1 에서는 우연히 맞았기 때문이다"
+              }
+            ],
+            "value": "ok"
+          },
+          "misconceptions": [
+            {
+              "match": {
+                "kind": "choice",
+                "value": "val"
+              },
+              "feedback": "f(−1) 이 있다는 것만으로는 연속이 되지 않습니다. 극한값이 그 함숫값과 같아야 합니다."
+            },
+            {
+              "match": {
+                "kind": "choice",
+                "value": "lim"
+              },
+              "feedback": "극한값이 있다는 것만으로는 연속이 되지 않습니다. f(−1) 이 있고 둘이 같아야 합니다."
+            },
+            {
+              "match": {
+                "kind": "choice",
+                "value": "chance"
+              },
+              "feedback": "우연이 아닙니다. x = −1 에서 f(−1) 과 극한값이 같아 세 가지가 맞습니다."
+            }
+          ],
+          "hints": [
+            "연속이라고 하려면 세 가지가 모두 맞아야 한다.",
+            "x = −1 에서 f(−1) 과 극한값을 각각 구해 본다."
+          ],
+          "solution": "x = −1 에서 f(−1) = 2 가 있고 극한값도 2 로 있으며 둘이 같다. 세 가지가 모두 맞으므로 연속이다. 함숫값만 있거나 극한값만 있는 것으로는 부족하다."
+        },
+        {
+          "type": "text",
+          "id": "s9az",
+          "units": [
+            "분모가 0 이 되는 곳이 있는 분수식으로 정한 함수는 어떤 곳에서는 연속이고 어떤 곳에서는 아니다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "조심할 것",
+      "focus": [
+        "procedure",
+        "discriminate"
+      ],
+      "blocks": [
+        {
+          "type": "check",
+          "id": "s10c1",
+          "work": [
+            "procedure",
+            "discriminate"
+          ],
+          "knowledge": [
+            "concept"
+          ],
+          "prompt": "함수 d 는 x ≠ 1 일 때 d(x) = x + 6 이고 d(1) = 3 이다. 네 학생이 x = 1 에서 d 가 연속인지를 말했다. 바르게 말한 학생은 누구인가요?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "label": "가: d(1) 이 있으니까 연속이다"
+              },
+              {
+                "id": "b",
+                "label": "나: x → 1 일 때 극한값이 있으니까 연속이다"
+              },
+              {
+                "id": "c",
+                "label": "다: 극한값과 d(1) 이 달라서 연속이 아니다"
+              },
+              {
+                "id": "d",
+                "label": "라: 값을 따로 정해 둔 점은 어떻게 정해도 연속이 아니다"
+              }
+            ],
+            "value": "c"
+          },
+          "misconceptions": [
+            {
+              "match": {
+                "kind": "choice",
+                "value": "a"
+              },
+              "feedback": "함숫값이 있다는 것만 보았습니다. d(1) = 3 이 있어도 극한값 7 과 달라 ③ 이 맞지 않습니다."
+            },
+            {
+              "match": {
+                "kind": "choice",
+                "value": "b"
+              },
+              "feedback": "극한값이 있다는 것만 보았습니다. 극한값 7 이 d(1) = 3 과 같아야 연속입니다."
+            },
+            {
+              "match": {
+                "kind": "choice",
+                "value": "d"
+              },
+              "feedback": "값을 따로 정한 점도 그 값을 극한값과 같게 정하면 연속이 될 수 있습니다. 이 d 는 값이 달라 연속이 아닙니다."
+            }
+          ],
+          "hints": [
+            "세 가지를 하나씩 확인한다.",
+            "극한값과 d(1) 이 같은지 본다."
+          ],
+          "solution": "x ≠ 1 에서 d(x) = x + 6 이므로 x → 1 일 때 극한값은 7 이다. d(1) = 3 은 극한값과 다르므로 ③ 이 맞지 않아 연속이 아니다."
+        },
+        {
+          "type": "text",
+          "id": "s10t1",
+          "units": [
+            "g 는 x 가 3 일 때 함숫값이 1 이고 극한값이 4 이어서 x 가 3 인 곳에서 연속이 아니다.",
+            "함숫값이 있다는 것만으로 연속이라고 적지 않는다.",
+            "f 는 x 가 2 일 때 극한값이 5 이지만 함숫값이 없어 x 가 2 인 곳에서 연속이 아니다.",
+            "극한값이 있다는 것만으로 연속이라고 적지 않는다.",
+            "분수식으로 정한 함수라는 것만으로 연속이 아니라고 적지 않는다. 한 점의 값을 따로 정하지 않은 분수식 하나로 정한 함수는 분모가 0 이 아닌 곳에서 연속이다."
+          ],
+          "densityMarks": [
+            {
+              "unit": 4,
+              "sent": 1,
+              "role": "restate"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "s10z",
+          "units": [
+            "연속인지는 세 가지를 하나씩 확인하여 가린다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "title": "처음 예상으로 돌아가기",
+      "focus": [
+        "monitor",
+        "integrate"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "id": "s11t1",
+          "units": [
+            "처음 물음은 f 의 그래프가 x 가 2 인 곳에서 이어지는가였다.",
+            "그 답은 세 가지를 하나씩 확인하여 가린다."
+          ]
+        },
+        {
+          "type": "check",
+          "id": "s11c1",
+          "work": [
+            "integrate"
+          ],
+          "knowledge": [
+            "concept"
+          ],
+          "prompt": "x = 2 에서 연속인 함수는 다음 가운데 어느 것인가요?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "v0",
+                "label": "x ≠ 2 일 때 c(x) = x + 6 이고 c(2) = 0 이다"
+              },
+              {
+                "id": "hole",
+                "label": "c(x) = (x² − 4)/(x − 2) 이다"
+              },
+              {
+                "id": "cont",
+                "label": "x ≠ 2 일 때 c(x) = x + 6 이고 c(2) = 8 이다"
+              },
+              {
+                "id": "val",
+                "label": "x ≠ 2 일 때 c(x) = x + 6 이고 c(2) = 2 이다"
+              }
+            ],
+            "value": "cont"
+          },
+          "misconceptions": [
+            {
+              "match": {
+                "kind": "choice",
+                "value": "v0"
+              },
+              "feedback": "c(2) = 0 은 있지만 극한값 8 과 달라 ③ 이 맞지 않습니다."
+            },
+            {
+              "match": {
+                "kind": "choice",
+                "value": "hole"
+              },
+              "feedback": "x = 2 에서 분모가 0 이어서 c(2) 가 없습니다. ① 이 맞지 않습니다."
+            },
+            {
+              "match": {
+                "kind": "choice",
+                "value": "val"
+              },
+              "feedback": "c(2) = 2 는 x 가 가까워지는 수와 같을 뿐 극한값 8 과 다릅니다. ③ 이 맞지 않습니다."
+            }
+          ],
+          "hints": [
+            "함숫값이 있는지, 극한값이 있는지, 둘이 같은지를 차례로 본다.",
+            "x ≠ 2 일 때 c(x) = x + 6 이면 극한값은 얼마인지 구한다."
+          ],
+          "solution": "x ≠ 2 일 때 c(x) = x + 6 의 극한값은 2 + 6 = 8 이다. 함숫값이 8 일 때만 세 가지가 모두 맞아 연속이다."
+        },
+        {
+          "type": "lookback",
+          "id": "s11r1",
+          "work": [
+            "monitor"
+          ],
+          "knowledge": [
+            "meta"
+          ],
+          "of": "s1p1",
+          "known": "f 는 x = 2 에서 함숫값이 없으므로 x = 2 에서 연속이 아니다. 극한값 5 는 있다.",
+          "prompt": "처음에 적은 예상과 견주어 본다. 예상과 같았는가 달랐는가? 달랐다면 무엇이 달랐는지 찾아본다.",
+          "promptEmpty": "예상을 비워 두었다면 지금은 f 의 그래프가 x = 2 에서 이어지는지를 세 가지로 어떻게 가리는지 적어 본다."
+        },
+        {
+          "type": "text",
+          "id": "s11z",
+          "units": [
+            "f 는 극한값이 있어도 함숫값이 없어 x 가 2 인 곳에서 연속이 아니다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "title": "처음 보는 문항 ①",
+      "focus": [
+        "integrate",
+        "procedure"
+      ],
+      "blocks": [
+        {
+          "type": "transfer",
+          "id": "s12q1",
+          "fresh": true,
+          "unaided": true,
+          "work": [
+            "integrate",
+            "procedure"
+          ],
+          "knowledge": [
+            "concept",
+            "procedure"
+          ],
+          "prompt": "함수 z 는 모든 실수 x 에서 (x + 6) × z(x) = x² + 2x − 24 를 만족하고 x = −6 에서 연속이다.",
+          "parts": [
+            {
+              "id": "p1",
+              "label": "z(−6) 의 값은 얼마인가요?",
+              "answer": {
+                "kind": "number",
+                "value": -10
+              },
+              "misconceptions": [
+                {
+                  "match": {
+                    "kind": "number",
+                    "value": 0
+                  },
+                  "feedback": "x = −6 을 넣으면 좌변이 0 이어서 z(−6) 도 0 이라고 적었습니다. 0 × z(−6) = 0 은 z(−6) 의 값을 말해 주지 않습니다. x ≠ −6 에서 z(x) 를 구해 극한값을 셈해야 합니다."
+                },
+                {
+                  "match": {
+                    "kind": "number",
+                    "value": -6
+                  },
+                  "feedback": "−6 은 x 가 가까워지는 수입니다. z(−6) 은 z(x) 가 가까워지는 수와 같아야 합니다."
+                },
+                {
+                  "match": {
+                    "kind": "number",
+                    "value": -2
+                  },
+                  "feedback": "남는 인수 x − 4 를 x + 4 로 읽었습니다. x² + 2x − 24 는 (x + 6)(x − 4) 입니다."
+                }
+              ]
+            }
+          ],
+          "hints": [
+            "x = −6 에서 연속이므로 z(−6) 은 x → −6 일 때의 극한값과 같다.",
+            "x ≠ −6 에서는 x² + 2x − 24 를 인수분해하여 양변을 x + 6 으로 나눌 수 있다."
+          ],
+          "solution": "x² + 2x − 24 는 (x + 6)(x − 4) 이므로 x ≠ −6 에서 (x + 6) × z(x) = (x + 6)(x − 4) 이고 z(x) = x − 4 이다. x → −6 일 때 극한값은 −6 − 4 = −10 이다. z 가 x = −6 에서 연속이므로 z(−6) 은 극한값과 같아 −10 이다."
+        },
+        {
+          "type": "text",
+          "id": "s12z",
+          "units": [
+            "식에서 빠진 점의 함숫값을 연속의 뜻으로 구했다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "title": "처음 보는 문항 ②",
+      "focus": [
+        "integrate",
+        "procedure",
+        "relate"
+      ],
+      "blocks": [
+        {
+          "type": "transfer",
+          "id": "s13q1",
+          "fresh": true,
+          "unaided": true,
+          "work": [
+            "integrate",
+            "procedure",
+            "relate"
+          ],
+          "knowledge": [
+            "concept",
+            "procedure"
+          ],
+          "prompt": "함수 m 은 x ≠ 5 일 때 m(x) = (x² − 3x − 10)/(x − 5) 이고 m(5) = 0 이다.",
+          "parts": [
+            {
+              "id": "p1",
+              "label": "x = 5 에서 세 가지 가운데 맞지 않는 것 하나를 고르세요.",
+              "answer": {
+                "kind": "choice",
+                "options": [
+                  {
+                    "id": "first",
+                    "label": "① m(5) 가 없다(정의되어 있지 않다)"
+                  },
+                  {
+                    "id": "both",
+                    "label": "① m(5) 가 없고 ③ 도 맞지 않는다"
+                  },
+                  {
+                    "id": "all",
+                    "label": "맞지 않는 것이 없어 세 가지가 모두 맞는다"
+                  },
+                  {
+                    "id": "third",
+                    "label": "③ 극한값이 m(5) 와 다르다"
+                  }
+                ],
+                "value": "third"
+              },
+              "misconceptions": [
+                {
+                  "match": {
+                    "kind": "choice",
+                    "value": "first"
+                  },
+                  "feedback": "m(5) = 0 이 있어 ① 은 맞습니다. 0/0 꼴이라는 것과 함숫값이 있는 것은 다릅니다."
+                },
+                {
+                  "match": {
+                    "kind": "choice",
+                    "value": "both"
+                  },
+                  "feedback": "m(5) = 0 이 있으므로 ① 은 맞습니다. 0/0 꼴이어도 따로 정한 값이 있으면 ① 은 맞습니다."
+                },
+                {
+                  "match": {
+                    "kind": "choice",
+                    "value": "all"
+                  },
+                  "feedback": "x → 5 일 때 극한값은 7 이고 m(5) = 0 과 달라서 ③ 이 맞지 않습니다. 0/0 꼴을 0 으로 읽으면 극한값이 0 이라고 잘못 셈하게 됩니다."
+                }
+              ]
+            },
+            {
+              "id": "p2",
+              "label": "m 은 x = 9 에서 연속인가요? 알맞은 것을 하나 고르세요.",
+              "answer": {
+                "kind": "choice",
+                "options": [
+                  {
+                    "id": "no5",
+                    "label": "x = 9 에서 연속이 아니다. x = 5 에서 극한값과 함숫값이 달랐기 때문이다"
+                  },
+                  {
+                    "id": "yes",
+                    "label": "x = 9 에서 연속이다. m(9) 가 있고 극한값과 같기 때문이다"
+                  },
+                  {
+                    "id": "val5",
+                    "label": "x = 9 에서 연속이다. m(5) 의 함숫값이 정해져 있기 때문이다"
+                  },
+                  {
+                    "id": "nofrac",
+                    "label": "x = 9 에서 연속이 아니다. 분수식으로 정한 함수는 어느 점에서도 이어지지 않기 때문이다"
+                  }
+                ],
+                "value": "yes"
+              },
+              "misconceptions": [
+                {
+                  "match": {
+                    "kind": "choice",
+                    "value": "no5"
+                  },
+                  "feedback": "연속인지는 점마다 따로 가립니다. x = 5 에서 연속이 아니어도 x = 9 에서는 세 가지가 맞을 수 있습니다."
+                },
+                {
+                  "match": {
+                    "kind": "choice",
+                    "value": "val5"
+                  },
+                  "feedback": "m(5) 는 x = 5 에서의 값입니다. x = 9 에서 연속인지는 m(9) 와 x → 9 일 때의 극한값을 보아야 합니다."
+                },
+                {
+                  "match": {
+                    "kind": "choice",
+                    "value": "nofrac"
+                  },
+                  "feedback": "분수식으로 정한 함수도 분모가 0 이 아닌 점에서는 이어질 수 있습니다. x = 9 에서 m(9) 와 극한값이 같은지 셈해 봅니다."
+                }
+              ]
+            }
+          ],
+          "hints": [
+            "분자를 (x − 5) 가 든 두 일차식의 곱으로 인수분해하여 x → 5 일 때의 극한값을 구한다.",
+            "연속인지는 x 마다 따로 가린다."
+          ],
+          "solution": "분자 x² − 3x − 10 은 (x − 5)(x + 2) 이므로 x ≠ 5 에서 m(x) = x + 2 이고 극한값은 7 이다. m(5) = 0 은 극한값과 달라 ③ 이 맞지 않는다. x = 9 에서는 m(9) = 11 이 있고 극한값 9 + 2 = 11 과 같아 세 가지가 모두 맞으므로 연속이다."
+        },
+        {
+          "type": "text",
+          "id": "s13z",
+          "units": [
+            "점마다 세 가지를 따로 확인하여 이어지는지 가렸다."
+          ]
+        }
+      ]
+    }
+  ],
+  "preCheck": {
+    "intro": "시작하기 전에 세 문항을 풉니다. 모르면 ‘모르겠다’를 누르면 됩니다. 답은 숫자를 적습니다.",
+    "items": [
+      {
+        "id": "pc1",
+        "work": [
+          "retrieve"
+        ],
+        "knowledge": [
+          "fact"
+        ],
+        "prompt": "함수 w 는 x ≠ 1 일 때 w(x) = (x² − 6x + 5)/(x − 1) 이다. x = 1 에서 그래프가 끊기지 않고 이어지도록 w(1) 의 값을 정하려 한다. w(1) 을 얼마로 정해야 하나요?",
+        "answer": {
+          "kind": "number",
+          "value": -4
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 0
+            },
+            "feedback": "이 값은 정답과 다릅니다. 본문에서 구하는 법을 봅니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 1
+            },
+            "feedback": "이 값은 정답과 다릅니다. 본문에서 구하는 법을 봅니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 6
+            },
+            "feedback": "이 값은 정답과 다릅니다. 본문에서 구하는 법을 봅니다."
+          }
+        ],
+        "solution": "값은 −4 입니다."
+      },
+      {
+        "id": "pc2",
+        "work": [
+          "procedure"
+        ],
+        "knowledge": [
+          "procedure"
+        ],
+        "prompt": "함수 p(x) = x² + 4x 에서 x 가 3 에 한없이 가까워질 때 p(x) 가 가까워지는 수는 얼마인가요?",
+        "answer": {
+          "kind": "number",
+          "value": 21
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 3
+            },
+            "feedback": "이 값은 정답과 다릅니다. 본문에서 구하는 법을 봅니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 12
+            },
+            "feedback": "이 값은 정답과 다릅니다. 본문에서 구하는 법을 봅니다."
+          }
+        ],
+        "solution": "값은 21 입니다."
+      },
+      {
+        "id": "pc3",
+        "work": [
+          "plan"
+        ],
+        "knowledge": [
+          "concept"
+        ],
+        "prompt": "함수 b 는 x ≠ 2 일 때 b(x) = 3x − 1 이고 b(2) = 9 이다. x = 2 에서 그래프가 끊기지 않고 이어지도록 b(2) 를 바꾸려 한다. b(2) 를 얼마로 바꾸어야 하나요?",
+        "answer": {
+          "kind": "number",
+          "value": 5
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 9
+            },
+            "feedback": "이 값은 정답과 다릅니다. 본문에서 구하는 법을 봅니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 2
+            },
+            "feedback": "이 값은 정답과 다릅니다. 본문에서 구하는 법을 봅니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 6
+            },
+            "feedback": "이 값은 정답과 다릅니다. 본문에서 구하는 법을 봅니다."
+          }
+        ],
+        "solution": "값은 5 입니다."
+      }
+    ]
+  },
+  "delayedCheck": {
+    "intro": "지난번에 한 연습과 같은 꼴의 문항 세 개를 풉니다. 도움 없이 한 번씩 답합니다.",
+    "afterDays": 7,
+    "items": [
+      {
+        "id": "dc1",
+        "work": [
+          "procedure"
+        ],
+        "knowledge": [
+          "procedure"
+        ],
+        "prompt": "함수 c 는 x ≠ 4 일 때 c(x) = 2x + 5 이고 c(4) = 0 이다. c 가 x = 4 에서 연속이 되도록 c(4) 의 값을 다시 정하면 얼마인가요?",
+        "answer": {
+          "kind": "number",
+          "value": 13
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 0
+            },
+            "feedback": "0 은 x 가 가까워지는 점에서 따로 정해 둔 함숫값입니다. 연속이 되려면 극한값으로 바꾸어야 합니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 4
+            },
+            "feedback": "4 는 x 가 가까워지는 수입니다. 구하는 값은 식이 가까워지는 수입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 5
+            },
+            "feedback": "상수항 5 만 적었습니다. 극한값은 2x + 5 가 가까워지는 수입니다."
+          }
+        ],
+        "solution": "x ≠ 4 에서 c(x) = 2x + 5 이므로 극한값은 2 × 4 + 5 = 13 입니다. c(4) 를 13 으로 정하면 연속입니다."
+      },
+      {
+        "id": "dc2",
+        "work": [
+          "retrieve"
+        ],
+        "knowledge": [
+          "fact"
+        ],
+        "prompt": "p(x) = x² − 5x 는 다항함수이므로 x = 7 에서 연속이다. x → 7 일 때 p(x) 의 극한값은 얼마인가요?",
+        "answer": {
+          "kind": "number",
+          "value": 14
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 7
+            },
+            "feedback": "7 은 x 가 가까워지는 수입니다. 구하는 값은 식이 가까워지는 수입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 84
+            },
+            "feedback": "부호를 바꾸어 x² + 5x 로 셈했습니다."
+          }
+        ],
+        "solution": "연속이므로 극한값은 함숫값 p(7) = 49 − 35 = 14 와 같습니다."
+      },
+      {
+        "id": "dc3",
+        "work": [
+          "plan"
+        ],
+        "knowledge": [
+          "concept"
+        ],
+        "prompt": "함수 r 은 x ≠ 3 일 때 r(x) = (x² + 5x − 24)/(x − 3) 이다. r 이 x = 3 에서 연속이 되도록 r(3) 의 값을 정하면 얼마인가요?",
+        "answer": {
+          "kind": "number",
+          "value": 11
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 0
+            },
+            "feedback": "0/0 꼴이라고 0 으로 적었습니다. 값을 정하려면 극한값을 구해야 합니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 3
+            },
+            "feedback": "3 은 x 가 가까워지는 수입니다. 구하는 값은 식이 가까워지는 수입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": -5
+            },
+            "feedback": "인수의 부호를 반대로 읽었습니다. 분자 x² + 5x − 24 는 (x − 3)(x + 8) 입니다."
+          }
+        ],
+        "solution": "x ≠ 3 에서 r(x) = x + 8 이므로 극한값은 3 + 8 = 11 입니다. r(3) 을 11 로 정하면 연속입니다."
+      }
+    ]
+  },
+  "review": {
+    "minutes": 6,
+    "items": [
+      {
+        "id": "rv1",
+        "work": [
+          "retrieve"
+        ],
+        "knowledge": [
+          "fact"
+        ],
+        "prompt": "함수 s 는 x ≠ −4 일 때 s(x) = (x² − x − 20)/(x + 4) 이다. s(−4) 를 얼마로 정하면 s 가 x = −4 에서 연속이 되나요?",
+        "answer": {
+          "kind": "number",
+          "value": -9
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 0
+            },
+            "feedback": "0/0 꼴이라고 0 으로 적었습니다. 값을 정하려면 극한값을 구해야 합니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": -4
+            },
+            "feedback": "−4 는 x 가 가까워지는 수입니다. 구하는 값은 식이 가까워지는 수입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 1
+            },
+            "feedback": "인수의 부호를 반대로 읽었습니다. 분자 x² − x − 20 은 (x + 4)(x − 5) 입니다."
+          }
+        ],
+        "feedback": "x ≠ −4 에서 s(x) = x − 5 이므로 극한값은 −9 입니다. s(−4) = −9 로 정하면 연속입니다."
+      },
+      {
+        "id": "rv2",
+        "work": [
+          "procedure"
+        ],
+        "knowledge": [
+          "procedure"
+        ],
+        "prompt": "q(x) = 2x² − x 는 다항함수이므로 x = 3 에서 연속이다. x → 3 일 때 q(x) 의 극한값은 얼마인가요?",
+        "answer": {
+          "kind": "number",
+          "value": 15
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 3
+            },
+            "feedback": "3 은 x 가 가까워지는 수입니다. 구하는 값은 식이 가까워지는 수입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 21
+            },
+            "feedback": "부호를 바꾸어 2x² + x 로 셈했습니다."
+          }
+        ],
+        "feedback": "연속이므로 극한값은 q(3) = 2 × 9 − 3 = 15 입니다."
+      },
+      {
+        "id": "rv3",
+        "work": [
+          "procedure"
+        ],
+        "knowledge": [
+          "procedure"
+        ],
+        "prompt": "함수 t 는 x ≠ 2 일 때 t(x) = 5x − 1 이고 t(2) = 3 이다. t(2) 를 얼마로 바꾸면 x = 2 에서 연속이 되나요?",
+        "answer": {
+          "kind": "number",
+          "value": 9
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 3
+            },
+            "feedback": "3 은 x 가 가까워지는 점에서 따로 정해 둔 함숫값입니다. 연속이 되려면 극한값으로 바꾸어야 합니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 2
+            },
+            "feedback": "2 는 x 가 가까워지는 수입니다. 구하는 값은 식이 가까워지는 수입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 10
+            },
+            "feedback": "상수항 −1 을 빠뜨렸습니다. 극한값은 5x − 1 이 가까워지는 수입니다."
+          }
+        ],
+        "feedback": "x ≠ 2 에서 t(x) = 5x − 1 이므로 극한값은 5 × 2 − 1 = 9 입니다."
+      },
+      {
+        "id": "rv4",
+        "work": [
+          "plan"
+        ],
+        "knowledge": [
+          "concept"
+        ],
+        "prompt": "함수 n 은 x ≠ −1 일 때 n(x) = (x² − x − 2)/(x + 1) 이다. n 이 x = −1 에서 연속이 되도록 n(−1) 의 값을 정하면 얼마인가요?",
+        "answer": {
+          "kind": "number",
+          "value": -3
+        },
+        "misconceptions": [
+          {
+            "match": {
+              "kind": "number",
+              "value": 0
+            },
+            "feedback": "0/0 꼴이라고 0 으로 적었습니다. 값을 정하려면 극한값을 구해야 합니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": -1
+            },
+            "feedback": "−1 은 x 가 가까워지는 수입니다. 구하는 값은 식이 가까워지는 수입니다."
+          },
+          {
+            "match": {
+              "kind": "number",
+              "value": 1
+            },
+            "feedback": "남는 인수 x − 2 를 x + 2 로 읽었습니다. 분자 x² − x − 2 는 (x + 1)(x − 2) 입니다."
+          }
+        ],
+        "feedback": "x ≠ −1 에서 n(x) = x − 2 이므로 극한값은 −1 − 2 = −3 입니다. n(−1) = −3 으로 정하면 연속입니다."
+      }
+    ]
+  }
+}

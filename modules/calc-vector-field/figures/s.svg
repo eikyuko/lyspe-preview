@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 330" fill="none" stroke="#2a2926" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<defs><marker id="vf-s-ink" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L14 7 L0 14 Z" fill="#2a2926" stroke="none"/></marker><marker id="vf-s-grey" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L14 7 L0 14 Z" fill="#8a867c" stroke="none"/></marker></defs>
+<rect x="2" y="2" width="396" height="326" rx="16" fill="#f6f4ec" stroke="#8a867c" stroke-width="2"/>
+<path data-draw="1" d="M44 165 H356 M200 315 V15" fill="none" stroke="#cfcabd" stroke-width="2.5"/>
+<path data-draw="2" d="M80 159 V171 M194 285 H206 M140 159 V171 M194 225 H206 M260 159 V171 M194 105 H206 M320 159 V171 M194 45 H206" fill="none" stroke="#cfcabd" stroke-width="2.5"/>
+<text x="370" y="174" text-anchor="middle" data-draw="3" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">x</text>
+<text x="216" y="28" text-anchor="middle" data-draw="4" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">y</text>
+<line data-draw="5" x1="80" y1="45" x2="128" y2="93" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="6" cx="80" cy="45" r="3" fill="#8a867c" stroke="none"/>
+<line data-draw="7" x1="140" y1="45" x2="164" y2="93" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="8" cx="140" cy="45" r="3" fill="#8a867c" stroke="none"/>
+<line data-draw="9" x1="200" y1="45" x2="200" y2="93" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="10" cx="200" cy="45" r="3" fill="#8a867c" stroke="none"/>
+<line data-draw="11" x1="260" y1="45" x2="236" y2="93" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="12" cx="260" cy="45" r="3" fill="#8a867c" stroke="none"/>
+<line data-draw="13" x1="320" y1="45" x2="272" y2="93" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="14" cx="320" cy="45" r="3" fill="#8a867c" stroke="none"/>
+<line data-draw="15" x1="80" y1="105" x2="128" y2="129" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="16" cx="80" cy="105" r="3" fill="#8a867c" stroke="none"/>
+<line data-draw="17" x1="140" y1="105" x2="164" y2="129" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="18" cx="140" cy="105" r="3" fill="#8a867c" stroke="none"/>
+<line data-draw="19" x1="200" y1="105" x2="200" y2="129" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="20" cx="200" cy="105" r="3" fill="#8a867c" stroke="none"/>
+<line data-draw="21" x1="260" y1="105" x2="236" y2="129" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="22" cx="260" cy="105" r="3" fill="#8a867c" stroke="none"/>
+<line data-draw="23" x1="320" y1="105" x2="272" y2="129" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="24" cx="320" cy="105" r="3" fill="#8a867c" stroke="none"/>
+<line data-draw="25" x1="80" y1="165" x2="128" y2="165" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="26" cx="80" cy="165" r="3" fill="#8a867c" stroke="none"/>
+<line data-draw="27" x1="140" y1="165" x2="164" y2="165" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="28" cx="140" cy="165" r="3" fill="#8a867c" stroke="none"/>
+<circle data-draw="29" cx="200" cy="165" r="4" fill="#2a2926" stroke="none"/>
+<line data-draw="30" x1="260" y1="165" x2="236" y2="165" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="31" cx="260" cy="165" r="3" fill="#8a867c" stroke="none"/>
+<line data-draw="32" x1="320" y1="165" x2="272" y2="165" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="33" cx="320" cy="165" r="3" fill="#8a867c" stroke="none"/>
+<line data-draw="34" x1="80" y1="225" x2="128" y2="201" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="35" cx="80" cy="225" r="3" fill="#8a867c" stroke="none"/>
+<line data-draw="36" x1="140" y1="225" x2="164" y2="201" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="37" cx="140" cy="225" r="3" fill="#8a867c" stroke="none"/>
+<line data-draw="38" x1="200" y1="225" x2="200" y2="201" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="39" cx="200" cy="225" r="3" fill="#8a867c" stroke="none"/>
+<line data-draw="40" x1="260" y1="225" x2="236" y2="201" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="41" cx="260" cy="225" r="3" fill="#8a867c" stroke="none"/>
+<line data-draw="42" x1="320" y1="225" x2="272" y2="201" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="43" cx="320" cy="225" r="3" fill="#8a867c" stroke="none"/>
+<line data-draw="44" x1="80" y1="285" x2="128" y2="237" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="45" cx="80" cy="285" r="3" fill="#8a867c" stroke="none"/>
+<line data-draw="46" x1="140" y1="285" x2="164" y2="237" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="47" cx="140" cy="285" r="3" fill="#8a867c" stroke="none"/>
+<line data-draw="48" x1="200" y1="285" x2="200" y2="237" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="49" cx="200" cy="285" r="3" fill="#8a867c" stroke="none"/>
+<line data-draw="50" x1="260" y1="285" x2="236" y2="237" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="51" cx="260" cy="285" r="3" fill="#8a867c" stroke="none"/>
+<line data-draw="52" x1="320" y1="285" x2="272" y2="237" stroke="#8a867c" stroke-width="3" marker-end="url(#vf-s-grey)"/><circle data-draw="53" cx="320" cy="285" r="3" fill="#8a867c" stroke="none"/>
+<rect data-draw="54" x="172" y="134" width="19" height="22" rx="6" fill="#f6f4ec" stroke="none"/>
+<text x="188" y="153" text-anchor="end" data-draw="55" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">O</text>
+<rect data-draw="56" x="215" y="303" width="176" height="22" rx="6" fill="#f6f4ec" stroke="none"/>
+<text x="388" y="322" text-anchor="end" data-draw="57" font-family="sans-serif" font-size="24" fill="#2a2926" stroke="none">화살표는 0.4 배</text>
+</svg>

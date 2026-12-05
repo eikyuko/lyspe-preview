@@ -96,11 +96,13 @@ function gradeChoice(input, answer, misconceptions) {
 }
 
 // ---------- 낱말(term) ----------
-// 견주기 전에 양쪽을 같은 꼴로 만든다: NFC → 모든 공백(전각 포함) 제거 → 영문 소문자 → 끝의 마침표·쉼표 떼기. 뜻이 같은 다른 낱말을 알아보지는 않는다(accept 에 적은 것만).
+// 견주기 전에 양쪽을 같은 꼴로 만든다: 모든 공백(전각 포함) 제거 → NFC → 영문 소문자 → 끝의 마침표·쉼표 떼기. 뜻이 같은 다른 낱말을 알아보지는 않는다(accept 에 적은 것만).
 export function normalizeTerm(input) {
+  // 공백을 먼저 지운다: 음절과 받침 자모(또는 글자와 결합 부호) 사이에 공백이 있으면 NFC 가 그 둘을 합치지 못해,
+  // 한 번 더 부를 때 꼴이 달라졌다(성질 시험 반례, 2026-12-05). 그래서 '가 ᆨ' 같은 입력이 이제 '각' 과 같게 읽힌다.
   return String(input ?? '')
-    .normalize('NFC')
     .replace(/[\s　]+/g, '')
+    .normalize('NFC')
     .toLowerCase()
     .replace(/[.,．，。、]+$/u, '');
 }

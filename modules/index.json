@@ -274,5 +274,34 @@
     "version": "1.00",
     "needs": [],
     "order": 4
+  },
+  {
+    "id": "calc-limit",
+    "title": "미적분Ⅰ ① 함수의 극한 — x 가 a 에 한없이 가까워질 때 f(x) 가 가까워지는 수",
+    "kind": "relate",
+    "centralQuestion": "x 가 어떤 수에 가까워질 때 f(x) 의 값이 가까워지는 수를, 그 수에서의 함숫값과 따로 어떻게 정할까요?",
+    "version": "1.00",
+    "needs": [],
+    "order": 11
+  },
+  {
+    "id": "calc-continuity",
+    "title": "미적분Ⅰ ② 함수의 연속 — 세 가지가 모두 맞을 때 x = a 에서 이어진다",
+    "kind": "relate",
+    "centralQuestion": "함수가 x = a 에서 끊기지 않고 이어진다는 것을, 그래프를 보지 않고 어떤 세 가지로 가릴 수 있을까요?",
+    "version": "1.00",
+    "needs": [
+      "calc-limit"
+    ],
+    "order": 12
+  },
+  {
+    "id": "calc-vector-field",
+    "title": "미적분학 ① 벡터장 — 점마다 화살표 하나",
+    "kind": "relate",
+    "centralQuestion": "평면의 점마다 화살표 하나를 정해 주는 규칙은 어떻게 쓰고, 한 점에서 그 화살표는 어떻게 구해 그릴까요?",
+    "version": "1.00",
+    "needs": [],
+    "order": 13
   }
 ]

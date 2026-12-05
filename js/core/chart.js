@@ -88,6 +88,7 @@ export function pointsGeometry(spec, { width, height }) {
     yTicks: axisTicks(spec.y).map((v) => ({ v, py: py(v), label: formatNumber(v) })),
     series: spec.series.map((s, i) => ({
       id: s.id, label: s.label, shape: POINT_SHAPES[i % POINT_SHAPES.length], guide: s.guide === 'line',
+      curve: s.guide === 'curve' ? s.curve.map(([x, y]) => ({ px: px(x), py: py(y) })) : null, // 식의 값을 이은 선(guide: 'curve')
       points: s.points.map(([x, y]) => ({ x, y, px: px(x), py: py(y), text: `${formatNumber(x)}, ${formatNumber(y)}` })),
     })),
   };

@@ -111,6 +111,7 @@ function drawPoints(host, def, labelId) {
   kids.push(svg('text', { class: 'chart-label', x: plot.x0, y: plot.y0 - 14, 'text-anchor': 'start', 'data-axis': 'y', text: def.y.label }));
   g.series.forEach((s, i) => {
     if (s.guide) kids.push(svg('polyline', { class: `chart-guide-line chart-guide-line-${i}`, points: s.points.map((p) => `${p.px},${p.py}`).join(' ') }));
+    if (s.curve) kids.push(svg('polyline', { class: `chart-guide-line chart-curve-line chart-guide-line-${i}`, points: s.curve.map((p) => `${p.px.toFixed(1)},${p.py.toFixed(1)}`).join(' ') }));
   });
   g.series.forEach((s, i) => s.points.forEach((p, j) => {
     const mark = pointMark(s.shape, p.px, p.py, 5.5, `chart-point chart-point-${i}`);
@@ -170,7 +171,11 @@ export function createFigure(def, alt, { masked = false, base = '', inline = fal
       return h('li', { class: 'chart-legend-item' }, mark, h('span', { text: s.label }));
     }));
     const guided = def.series.some((s) => s.guide === 'line');
-    const note = guided ? h('p', { class: 'small fig-guide-note', text: '점을 잇는 옅은 선은 읽기 쉽게 그은 길잡이입니다. 선 위의 다른 곳이 값을 뜻하지는 않습니다.' }) : null;
+    const curved = def.series.some((s) => s.guide === 'curve');
+    const notes = [];
+    if (curved) notes.push('선은 식의 값을 이어 그린 것입니다. 점은 몇 곳의 값을 골라 찍은 것입니다.');
+    if (guided) notes.push('점을 잇는 옅은 선은 읽기 쉽게 그은 길잡이입니다. 선 위의 다른 곳이 값을 뜻하지는 않습니다.');
+    const note = notes.length ? h('p', { class: 'small fig-guide-note', text: notes.join(' ') }) : null;
     const el = h('figure', { class: 'figure figure-points' }, host, legend, note, caption);
     let lastWidth = 0;
     const redraw = () => {
